@@ -147,8 +147,8 @@ def score_live_candidates(ohlcv_1y, meta):
 
 
 def main():
-    ohlcv_5y = fetch_chunked_ohlcv(CORE_UNIVERSE, period="5y", chunk_size=25)
-    ohlcv_1y = fetch_chunked_ohlcv(CORE_UNIVERSE, period="1y", chunk_size=25)
+    ohlcv_5y = fetch_chunked_ohlcv(CORE_UNIVERSE, period="5y", chunk_size=15)
+    ohlcv_1y = {sym: df.tail(260) for sym, df in ohlcv_5y.items() if df is not None and not df.empty}
     meta = fetch_persistent_metadata([s for s in CORE_UNIVERSE if s != "^NSEI"])
 
     new_study = evaluate_5y_patterns(ohlcv_5y)
@@ -166,7 +166,7 @@ def main():
     candidates = score_live_candidates(ohlcv_1y, meta)
 
     output = {
-        "generated_at_utc": pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "generated_at_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),
         "backtest_5y_study": study_to_save,
         "candidates": candidates,
     }

@@ -1,9 +1,533 @@
 {
-  "generated_at_utc": "2026-12-29 12:27:09 UTC",
+  "generated_at_utc": "2026-12-29 12:37:32 UTC",
   "backtest_5y_study": {
     "total_trades": 119,
     "win_rate": 63.87,
     "avg_return_60d": 19.21
   },
-  "candidates": []
+  "candidates": [
+    {
+      "symbol": "AEROFLEX",
+      "name": "AEROFLEX INDUSTRIES LTD",
+      "sector": "Industrials",
+      "price": 507.65,
+      "ret_20d_pct": 3.68,
+      "ret_60d_pct": -5.92,
+      "rs_alpha_pct": 7.02,
+      "vol_ratio": 3.12,
+      "opm_pct": 20.0,
+      "rev_growth_pct": 87.0,
+      "catalyst_score": 100,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "Volume Accumulation",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "SHILPAMED",
+      "name": "SHILPA MEDICARE LTD",
+      "sector": "Healthcare",
+      "price": 985.25,
+      "ret_20d_pct": 10.6,
+      "ret_60d_pct": -6.68,
+      "rs_alpha_pct": 13.95,
+      "vol_ratio": 0.62,
+      "opm_pct": 17.9,
+      "rev_growth_pct": 43.0,
+      "catalyst_score": 80,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "name": "LAURUS LABS LIMITED",
+      "sector": "Healthcare",
+      "price": 2871.7,
+      "ret_20d_pct": 11.58,
+      "ret_60d_pct": 45.17,
+      "rs_alpha_pct": 14.93,
+      "vol_ratio": 1.24,
+      "opm_pct": 24.1,
+      "rev_growth_pct": 33.4,
+      "catalyst_score": 80,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "PARAS",
+      "name": "PARAS DEF AND SPCE TECH L",
+      "sector": "Industrials",
+      "price": 1515.9,
+      "ret_20d_pct": 8.29,
+      "ret_60d_pct": 14.41,
+      "rs_alpha_pct": 11.63,
+      "vol_ratio": 0.49,
+      "opm_pct": 22.9,
+      "rev_growth_pct": 42.9,
+      "catalyst_score": 80,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "DIVISLAB",
+      "name": "DIVI S LABORATORIES LTD",
+      "sector": "Healthcare",
+      "price": 13253.0,
+      "ret_20d_pct": 9.0,
+      "ret_60d_pct": 40.53,
+      "rs_alpha_pct": 12.35,
+      "vol_ratio": 0.88,
+      "opm_pct": 34.0,
+      "rev_growth_pct": 35.4,
+      "catalyst_score": 80,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "NAVINFLUOR",
+      "name": "NAVIN FLUORINE INT. LTD",
+      "sector": "Basic Materials",
+      "price": 11730.0,
+      "ret_20d_pct": 12.89,
+      "ret_60d_pct": 42.58,
+      "rs_alpha_pct": 16.24,
+      "vol_ratio": 0.53,
+      "opm_pct": 30.6,
+      "rev_growth_pct": 57.0,
+      "catalyst_score": 80,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "name": "AUROBINDO PHARMA LTD",
+      "sector": "Healthcare",
+      "price": 1950.1,
+      "ret_20d_pct": 4.96,
+      "ret_60d_pct": 15.3,
+      "rs_alpha_pct": 8.31,
+      "vol_ratio": 0.83,
+      "opm_pct": 15.5,
+      "rev_growth_pct": 23.9,
+      "catalyst_score": 80,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "BSE",
+      "name": "BSE LIMITED",
+      "sector": "Financial Services",
+      "price": 4232.7,
+      "ret_20d_pct": 4.44,
+      "ret_60d_pct": 32.27,
+      "rs_alpha_pct": 7.79,
+      "vol_ratio": 0.51,
+      "opm_pct": 78.5,
+      "rev_growth_pct": 35.9,
+      "catalyst_score": 80,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "name": "ANAND RATHI WEALTH LTD",
+      "sector": "Financial Services",
+      "price": 2485.0,
+      "ret_20d_pct": 1.84,
+      "ret_60d_pct": 18.52,
+      "rs_alpha_pct": 5.19,
+      "vol_ratio": 0.63,
+      "opm_pct": 42.2,
+      "rev_growth_pct": 16.1,
+      "catalyst_score": 80,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "SANSERA",
+      "name": "SANSERA ENGINEERING LTD",
+      "sector": "Consumer Cyclical",
+      "price": 5266.3,
+      "ret_20d_pct": 8.11,
+      "ret_60d_pct": 20.73,
+      "rs_alpha_pct": 11.46,
+      "vol_ratio": 0.64,
+      "opm_pct": 13.3,
+      "rev_growth_pct": 32.3,
+      "catalyst_score": 65,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "ATHERENERG",
+      "name": "ATHER ENERGY LIMITED",
+      "sector": "Consumer Cyclical",
+      "price": 2160.0,
+      "ret_20d_pct": 7.85,
+      "ret_60d_pct": 53.52,
+      "rs_alpha_pct": 11.2,
+      "vol_ratio": 0.75,
+      "opm_pct": -7.0,
+      "rev_growth_pct": 62.9,
+      "catalyst_score": 65,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "SKYGOLD",
+      "name": "SKY GOLD AND DIAMONDS LTD",
+      "sector": "Consumer Cyclical",
+      "price": 907.6,
+      "ret_20d_pct": 4.03,
+      "ret_60d_pct": 10.57,
+      "rs_alpha_pct": 7.38,
+      "vol_ratio": 0.49,
+      "opm_pct": 7.4,
+      "rev_growth_pct": 61.0,
+      "catalyst_score": 65,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "AVALON",
+      "name": "AVALON TECHNOLOGIES LTD",
+      "sector": "Technology",
+      "price": 2196.0,
+      "ret_20d_pct": 10.83,
+      "ret_60d_pct": -4.6,
+      "rs_alpha_pct": 14.18,
+      "vol_ratio": 0.99,
+      "opm_pct": 10.2,
+      "rev_growth_pct": 37.4,
+      "catalyst_score": 65,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "DATAPATTNS",
+      "name": "DATA PATTERNS INDIA LTD",
+      "sector": "Industrials",
+      "price": 5074.4,
+      "ret_20d_pct": 18.14,
+      "ret_60d_pct": 20.2,
+      "rs_alpha_pct": 21.49,
+      "vol_ratio": 0.69,
+      "opm_pct": 40.6,
+      "rev_growth_pct": -56.7,
+      "catalyst_score": 65,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin"
+      ]
+    },
+    {
+      "symbol": "RKFORGE",
+      "name": "RAMKRISHNA FORGINGS LTD",
+      "sector": "Industrials",
+      "price": 913.15,
+      "ret_20d_pct": 16.66,
+      "ret_60d_pct": 28.13,
+      "rs_alpha_pct": 20.01,
+      "vol_ratio": 0.66,
+      "opm_pct": 10.2,
+      "rev_growth_pct": 54.9,
+      "catalyst_score": 65,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "BHEL",
+      "name": "BHEL",
+      "sector": "Industrials",
+      "price": 454.0,
+      "ret_20d_pct": 4.49,
+      "ret_60d_pct": 9.83,
+      "rs_alpha_pct": 7.84,
+      "vol_ratio": 0.79,
+      "opm_pct": 8.4,
+      "rev_growth_pct": 27.2,
+      "catalyst_score": 65,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "NEULANDLAB",
+      "name": "NEULAND LAB LTD.",
+      "sector": "Healthcare",
+      "price": 23290.0,
+      "ret_20d_pct": 9.26,
+      "ret_60d_pct": 8.96,
+      "rs_alpha_pct": 12.61,
+      "vol_ratio": 0.82,
+      "opm_pct": 26.3,
+      "rev_growth_pct": -12.6,
+      "catalyst_score": 65,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA",
+        "High Operating Margin"
+      ]
+    },
+    {
+      "symbol": "CUPID",
+      "name": "CUPID LIMITED",
+      "sector": "Consumer Defensive",
+      "price": 379.3,
+      "ret_20d_pct": -9.68,
+      "ret_60d_pct": 31.7,
+      "rs_alpha_pct": -6.33,
+      "vol_ratio": 1.35,
+      "opm_pct": 32.7,
+      "rev_growth_pct": 122.5,
+      "catalyst_score": 50,
+      "signals": [
+        "Volume Accumulation",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "CENTUM",
+      "name": "CENTUM ELECTRONICS LTD",
+      "sector": "Technology",
+      "price": 5144.8,
+      "ret_20d_pct": 27.99,
+      "ret_60d_pct": 4.55,
+      "rs_alpha_pct": 31.34,
+      "vol_ratio": 0.41,
+      "opm_pct": 12.4,
+      "rev_growth_pct": 7.4,
+      "catalyst_score": 50,
+      "signals": [
+        "RS Divergence",
+        "Above 50 EMA"
+      ]
+    },
+    {
+      "symbol": "GLAND",
+      "name": "GLAND PHARMA LIMITED",
+      "sector": "Healthcare",
+      "price": 3325.1,
+      "ret_20d_pct": -4.14,
+      "ret_60d_pct": 11.22,
+      "rs_alpha_pct": -0.79,
+      "vol_ratio": 0.91,
+      "opm_pct": 20.7,
+      "rev_growth_pct": 23.3,
+      "catalyst_score": 50,
+      "signals": [
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "MCX",
+      "name": "MULTI COMMODITY EXCHANGE",
+      "sector": "Financial Services",
+      "price": 3869.0,
+      "ret_20d_pct": -5.65,
+      "ret_60d_pct": 19.71,
+      "rs_alpha_pct": -2.3,
+      "vol_ratio": 0.62,
+      "opm_pct": 73.1,
+      "rev_growth_pct": 112.4,
+      "catalyst_score": 50,
+      "signals": [
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "ANGELONE",
+      "name": "ANGEL ONE LIMITED",
+      "sector": "Financial Services",
+      "price": 388.0,
+      "ret_20d_pct": 0.65,
+      "ret_60d_pct": 42.55,
+      "rs_alpha_pct": 4.0,
+      "vol_ratio": 0.53,
+      "opm_pct": 30.9,
+      "rev_growth_pct": 15.4,
+      "catalyst_score": 50,
+      "signals": [
+        "Above 50 EMA",
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "APARINDS",
+      "name": "APAR INDUSTRIES LTD.",
+      "sector": "Industrials",
+      "price": 14725.0,
+      "ret_20d_pct": 5.17,
+      "ret_60d_pct": -17.29,
+      "rs_alpha_pct": 8.52,
+      "vol_ratio": 1.09,
+      "opm_pct": 8.8,
+      "rev_growth_pct": 21.3,
+      "catalyst_score": 45,
+      "signals": [
+        "RS Divergence",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "SYRMA",
+      "name": "SYRMA SGS TECHNOLOGY LTD",
+      "sector": "Technology",
+      "price": 1622.0,
+      "ret_20d_pct": 0.69,
+      "ret_60d_pct": -4.17,
+      "rs_alpha_pct": 4.04,
+      "vol_ratio": 1.28,
+      "opm_pct": 10.1,
+      "rev_growth_pct": 73.6,
+      "catalyst_score": 35,
+      "signals": [
+        "Above 50 EMA",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "STLTECH",
+      "name": "STERLITE TECHNOLOGIES LTD",
+      "sector": "Technology",
+      "price": 587.6,
+      "ret_20d_pct": -8.62,
+      "ret_60d_pct": -32.19,
+      "rs_alpha_pct": -5.27,
+      "vol_ratio": 0.46,
+      "opm_pct": 16.3,
+      "rev_growth_pct": 144.6,
+      "catalyst_score": 30,
+      "signals": [
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "E2E",
+      "name": "E2E NETWORKS LIMITED",
+      "sector": "Technology",
+      "price": 438.0,
+      "ret_20d_pct": -16.36,
+      "ret_60d_pct": -32.8,
+      "rs_alpha_pct": -13.01,
+      "vol_ratio": 0.33,
+      "opm_pct": 28.1,
+      "rev_growth_pct": 410.8,
+      "catalyst_score": 30,
+      "signals": [
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "TDPOWERSYS",
+      "name": "TD POWER SYSTEMS LTD.",
+      "sector": "Industrials",
+      "price": 606.65,
+      "ret_20d_pct": -6.92,
+      "ret_60d_pct": -21.88,
+      "rs_alpha_pct": -3.57,
+      "vol_ratio": 0.43,
+      "opm_pct": 17.7,
+      "rev_growth_pct": 85.9,
+      "catalyst_score": 30,
+      "signals": [
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "POWERINDIA",
+      "name": "HITACHI ENERGY INDIA LTD",
+      "sector": "Industrials",
+      "price": 30600.0,
+      "ret_20d_pct": -4.48,
+      "ret_60d_pct": -0.44,
+      "rs_alpha_pct": -1.13,
+      "vol_ratio": 0.56,
+      "opm_pct": 15.1,
+      "rev_growth_pct": 63.5,
+      "catalyst_score": 30,
+      "signals": [
+        "High Operating Margin",
+        "Revenue Inflection"
+      ]
+    },
+    {
+      "symbol": "RAYMOND",
+      "name": "RAYMOND - DEP SETT",
+      "sector": "Industrials",
+      "price": 1084.1,
+      "ret_20d_pct": -15.27,
+      "ret_60d_pct": -8.57,
+      "rs_alpha_pct": -11.92,
+      "vol_ratio": 0.19,
+      "opm_pct": 6.0,
+      "rev_growth_pct": 24.2,
+      "catalyst_score": 15,
+      "signals": [
+        "Revenue Inflection"
+      ]
+    }
+  ]
 }

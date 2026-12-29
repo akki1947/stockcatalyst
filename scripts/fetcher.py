@@ -92,6 +92,20 @@ def fetch_chunked_ohlcv(tickers, period="1y", chunk_size=25, force_refresh=False
 
         time.sleep(random.uniform(1.0, 2.0))
 
+    still_missing = [t for t in tickers if t not in cached_data]
+    if still_missing:
+        print(f"[RESCUE] Retrying {len(still_missing)} dropped symbols individually...")
+        for sym in still_missing:
+            try:
+                single = yf.download(tickers=sym, period=period, interval="1d", auto_adjust=True, threads=False, progress=False)
+                if single is not None and not single.empty:
+                    if isinstance(single.columns, pd.MultiIndex):
+                        single.columns = single.columns.get_level_values(0)
+                    cached_data[sym] = single.dropna(how="all")
+                time.sleep(random.uniform(1.0, 1.8))
+            except Exception:
+                pass
+
     if cached_data:
         save_pickle_cache(cache_path, cached_data)
         print(f"[SAVED] Persisted {len(cached_data)} symbols to {cache_path}")
