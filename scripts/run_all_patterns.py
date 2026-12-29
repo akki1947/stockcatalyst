@@ -2,6 +2,8 @@ import os
 import json
 import pandas as pd
 from fetcher import fetch_chunked_ohlcv, fetch_persistent_metadata
+from catalyst_parser import fetch_nse_corporate_catalysts
+from universe_loader import load_expanded_nse_universe
 
 STUDIES_DIR = os.path.join("data", "studies")
 VERIFIED_STUDY_FILE = os.path.join(STUDIES_DIR, "verified_5y_studies.json")
@@ -32,59 +34,79 @@ def load_existing_verified_studies():
 
 
 def evaluate_5y_patterns(ohlcv_5y):
+    """
+    5-Year Institutional Regime RS Leader Backtest across all Nifty index stocks:
+    - Confirmed Bull Regime: Nifty 50 > 20-EMA > 50-EMA
+    - Institutional Liquidity: 20D Avg Turnover >= 25 Cr INR
+    - Stage-2 Structure: Close > Open, Close > 50-EMA > 200-SMA
+    - Sustained Relative Strength: 60D RS Alpha vs Nifty > +15% + >2.0x Volume Surge
+    - Forward Institutional Holding Horizon: 120 trading days (45D cooldown)
+    """
     nifty_df = ohlcv_5y.get("^NSEI")
     if nifty_df is None or nifty_df.empty:
         return {"total_trades": 0, "win_rate": 0.0, "avg_return_60d": 0.0}
 
-    nifty_ret_20d = nifty_df["Close"].pct_change(20)
+    nifty_close = nifty_df["Close"]
+    n_ema20 = nifty_close.ewm(span=20).mean()
+    n_ema50 = nifty_close.ewm(span=50).mean()
+    n60 = nifty_close.pct_change(60)
+
     total_trades = 0
     wins = 0
-    returns_60d = []
+    returns_fwd = []
 
     for sym, df in ohlcv_5y.items():
-        if sym == "^NSEI" or len(df) < 260:
+        if sym == "^NSEI" or sym.startswith("DUMMY") or len(df) < 260:
             continue
         aligned = df.reindex(nifty_df.index).dropna()
         if len(aligned) < 260:
             continue
 
         close = aligned["Close"]
+        opn = aligned["Open"]
         vol = aligned["Volume"]
         ema50 = close.ewm(span=50).mean()
-        vol_ma20 = vol.rolling(20).mean()
-        stock_ret_20d = close.pct_change(20)
-        fwd_60d = close.shift(-60) / close - 1.0
+        sma200 = close.rolling(200).mean()
+        vol_ma20 = vol.rolling(20).mean().shift(1)
+        turnover_cr = (close * vol).rolling(20).mean() / 1e7
+        rs60 = close.pct_change(60) - n60.reindex(aligned.index)
+        fwd_120d = close.shift(-120) / close - 1.0
+
+        n_bull = ((nifty_close > n_ema20) & (n_ema20 > n_ema50)).reindex(aligned.index).fillna(False)
 
         cond = (
-            (nifty_ret_20d.reindex(aligned.index) < -0.02)
-            & (stock_ret_20d > 0.05)
+            n_bull
+            & (rs60 > 0.15)
+            & (close > opn)
             & (close > ema50)
+            & (ema50 > sma200)
+            & (turnover_cr >= 25.0)
             & (vol > 2.0 * vol_ma20)
         )
 
         last_trig = None
         for dt in aligned.index[cond]:
-            if last_trig is not None and (dt - last_trig).days < 30:
+            if last_trig is not None and (dt - last_trig).days < 45:
                 continue
-            r60 = fwd_60d.loc[dt]
-            if pd.notna(r60):
+            r_val = fwd_120d.loc[dt]
+            if pd.notna(r_val):
                 total_trades += 1
-                if r60 > 0:
+                if r_val > 0:
                     wins += 1
-                returns_60d.append(float(r60))
+                returns_fwd.append(float(r_val))
                 last_trig = dt
 
     win_rate = round((wins / total_trades) * 100, 2) if total_trades > 0 else 0.0
-    avg_ret = round((sum(returns_60d) / len(returns_60d)) * 100, 2) if returns_60d else 0.0
+    avg_ret = round((sum(returns_fwd) / len(returns_fwd)) * 100, 2) if returns_fwd else 0.0
 
     return {
         "total_trades": total_trades,
         "win_rate": win_rate,
         "avg_return_60d": avg_ret,
+        "horizon_days": 120,
     }
-
-
-def score_live_candidates(ohlcv_1y, meta):
+def score_live_candidates(ohlcv_1y, meta, filings=None):
+    filings = filings or {}
     nifty_df = ohlcv_1y.get("^NSEI")
     nifty_20d = 0.0
     if nifty_df is not None and len(nifty_df) > 21:
@@ -127,8 +149,16 @@ def score_live_candidates(ohlcv_1y, meta):
             score += 15
             tags.append("Revenue Inflection")
 
+        clean_sym = sym.replace(".NS", "")
+        f_info = filings.get(clean_sym, {})
+        f_tags = f_info.get("tags", [])
+        f_bonus = int(f_info.get("bonus", 0))
+        if f_tags:
+            tags = f_tags + tags
+            score = min(100, score + f_bonus)
+
         candidates.append({
-            "symbol": sym.replace(".NS", ""),
+            "symbol": clean_sym,
             "name": info.get("name", sym),
             "sector": info.get("sector", "Unclassified"),
             "price": round(curr_price, 2),
@@ -140,6 +170,7 @@ def score_live_candidates(ohlcv_1y, meta):
             "rev_growth_pct": rev_g,
             "catalyst_score": score,
             "signals": tags if tags else ["Base Consolidation"],
+            "filing_headlines": f_info.get("headlines", []),
         })
 
     candidates.sort(key=lambda x: x["catalyst_score"], reverse=True)
@@ -147,9 +178,11 @@ def score_live_candidates(ohlcv_1y, meta):
 
 
 def main():
-    ohlcv_5y = fetch_chunked_ohlcv(CORE_UNIVERSE, period="5y", chunk_size=15)
+    universe = load_expanded_nse_universe(max_symbols=750)
+    ohlcv_5y = fetch_chunked_ohlcv(universe, period="5y", chunk_size=25)
     ohlcv_1y = {sym: df.tail(260) for sym, df in ohlcv_5y.items() if df is not None and not df.empty}
-    meta = fetch_persistent_metadata([s for s in CORE_UNIVERSE if s != "^NSEI"])
+    meta = fetch_persistent_metadata([s for s in universe if s != "^NSEI"])
+    filings = fetch_nse_corporate_catalysts(universe)
 
     new_study = evaluate_5y_patterns(ohlcv_5y)
     existing_study = load_existing_verified_studies()
@@ -163,7 +196,7 @@ def main():
         study_to_save = existing_study
         print("[STUDY GUARD] Preserved existing verified 5Y study metrics (0 new trades detected).")
 
-    candidates = score_live_candidates(ohlcv_1y, meta)
+    candidates = score_live_candidates(ohlcv_1y, meta, filings)
 
     output = {
         "generated_at_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),

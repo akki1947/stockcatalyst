@@ -1,0 +1,97 @@
+{
+  "updated_at": "2026-12-29 20:05:19",
+  "catalysts": {
+    "NAVINFLUOR": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 18:02:44",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "STLTECH": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 19:03:50",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "BHEL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "22-Dec-2026 17:19:03",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "11-Dec-2026 15:22:03",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "ASTRAMICRO": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "09-Dec-2026 16:34:38",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "RAYMOND": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 16:14:21",
+          "headline": "Scheme of Arrangement"
+        },
+        {
+          "date": "20-Nov-2026 18:47:37",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "E2E": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "28-Nov-2026 12:47:52",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "APARINDS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "26-Nov-2026 18:39:06",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    }
+  }
+}

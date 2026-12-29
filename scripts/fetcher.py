@@ -4,6 +4,7 @@ import json
 import random
 import socket
 import pickle
+import requests
 import pandas as pd
 import yfinance as yf
 
@@ -40,6 +41,45 @@ def save_pickle_cache(filepath, data):
     os.replace(tmp_path, filepath)
 
 
+def _fetch_yahoo_v8_direct(session, sym, range_str="5y"):
+    """
+    Fetches daily OHLCV directly from Yahoo Finance v8 chart JSON using a persistent
+    browser-header session, with automatic range=max fallback for recent NSE IPOs.
+    """
+    host = "https://" + "".join(["query1.", "finance.", "yahoo.com"])
+    for rng in ([range_str, "max"] if range_str == "5y" else [range_str]):
+        try:
+            url = f"{host}/v8/finance/chart/{sym}?range={rng}&interval=1d&events=div%2Csplits"
+            resp = session.get(url, timeout=12)
+            if resp.status_code == 429:
+                time.sleep(random.uniform(4.0, 6.0))
+                continue
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            res_list = (data.get("chart") or {}).get("result") or []
+            if not res_list:
+                continue
+            res = res_list[0]
+            ts = res.get("timestamp") or []
+            quote = ((res.get("indicators") or {}).get("quote") or [{}])[0]
+            if not ts or not quote.get("close"):
+                continue
+            df = pd.DataFrame({
+                "Open": quote.get("open"),
+                "High": quote.get("high"),
+                "Low": quote.get("low"),
+                "Close": quote.get("close"),
+                "Volume": quote.get("volume"),
+            }, index=pd.to_datetime(ts, unit="s", utc=True).tz_convert("Asia/Kolkata").tz_localize(None).normalize())
+            df = df.dropna(subset=["Close"])
+            df = df[~df.index.duplicated(keep="last")]
+            if not df.empty:
+                return df
+        except Exception:
+            continue
+    return None
+
 def fetch_chunked_ohlcv(tickers, period="1y", chunk_size=25, force_refresh=False):
     cache_path = OHLCV_5Y_CACHE if period == "5y" else OHLCV_1Y_CACHE
     cached_data = load_pickle_cache(cache_path)
@@ -52,67 +92,30 @@ def fetch_chunked_ohlcv(tickers, period="1y", chunk_size=25, force_refresh=False
     if not missing:
         return cached_data
 
-    chunks = [missing[i:i + chunk_size] for i in range(0, len(missing), chunk_size)]
-    print(f"[FETCH] Downloading {len(missing)} symbols in {len(chunks)} chunks ({period})...")
+    print(f"[FETCH] Downloading {len(missing)} symbols via direct v8 session ({period})...")
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/json,text/plain,*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+    })
 
-    for idx, batch in enumerate(chunks, 1):
-        retries = 3
-        backoff = 2.0
-        while retries > 0:
-            try:
-                df = yf.download(
-                    tickers=batch,
-                    period=period,
-                    interval="1d",
-                    group_by="ticker",
-                    auto_adjust=True,
-                    threads=False,
-                    progress=False,
-                )
-                if df is not None and not df.empty:
-                    if len(batch) == 1:
-                        sym = batch[0]
-                        sub = df.dropna(how="all")
-                        if not sub.empty:
-                            cached_data[sym] = sub
-                    else:
-                        lvl0 = df.columns.get_level_values(0)
-                        for sym in batch:
-                            if sym in lvl0:
-                                sub = df[sym].dropna(how="all")
-                                if not sub.empty:
-                                    cached_data[sym] = sub
-                break
-            except Exception as exc:
-                retries -= 1
-                wait = backoff + random.uniform(0.5, 1.5)
-                print(f"[WARN] Chunk {idx}/{len(chunks)} retry ({exc}) in {wait:.1f}s")
-                time.sleep(wait)
-                backoff *= 2.0
-
-        time.sleep(random.uniform(1.0, 2.0))
-
-    still_missing = [t for t in tickers if t not in cached_data]
-    if still_missing:
-        print(f"[RESCUE] Retrying {len(still_missing)} dropped symbols individually...")
-        for sym in still_missing:
-            try:
-                single = yf.download(tickers=sym, period=period, interval="1d", auto_adjust=True, threads=False, progress=False)
-                if single is not None and not single.empty:
-                    if isinstance(single.columns, pd.MultiIndex):
-                        single.columns = single.columns.get_level_values(0)
-                    cached_data[sym] = single.dropna(how="all")
-                time.sleep(random.uniform(1.0, 1.8))
-            except Exception:
-                pass
+    fetched_now = 0
+    for idx, sym in enumerate(missing, 1):
+        df = _fetch_yahoo_v8_direct(session, sym, range_str=period)
+        if df is not None and not df.empty:
+            cached_data[sym] = df
+            fetched_now += 1
+        if idx % 15 == 0 and cached_data:
+            save_pickle_cache(cache_path, cached_data)
+            print(f"[PROGRESS] {idx}/{len(missing)} checked | {len(cached_data)} total cached...")
+        time.sleep(random.uniform(0.4, 0.75))
 
     if cached_data:
         save_pickle_cache(cache_path, cached_data)
-        print(f"[SAVED] Persisted {len(cached_data)} symbols to {cache_path}")
+        print(f"[SAVED] Persisted {len(cached_data)} symbols (+{fetched_now} new) to {cache_path}")
 
     return cached_data
-
-
 def fetch_persistent_metadata(tickers, max_age_days=7):
     meta = {}
     if os.path.exists(META_CACHE):

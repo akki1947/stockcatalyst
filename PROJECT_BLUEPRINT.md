@@ -1,5 +1,5 @@
 # StockCatalyst - Institutional Multibagger Catalyst Screener
-**Version:** 1.3.1
+**Version:** 1.8.0
 **Architecture:** Zero-Cost Static Jamstack + GitHub Actions Batch Compute
 
 ## System Pillars

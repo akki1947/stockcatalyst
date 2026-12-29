@@ -1,8 +1,8 @@
 const e = React.createElement;
 
 const PARAM_TIPS = {
-  signals5y: "Total historical instances over the past 5 years where a stock gained >5% while Nifty 50 fell >2%, held above its 50-EMA, and recorded >2x average volume.",
-  winRate5y: "Percentage of historical 5Y RS-divergence + volume pocket-pivot signals that delivered a positive return over the subsequent 60 trading days.",
+  signals5y: "Total 5-year historical instances across 746 Nifty index stocks where a liquid leader (>=25 Cr turnover, >50-EMA >200-SMA) posted >+15% 60D RS alpha with >2x volume in a confirmed Nifty uptrend.",
+  winRate5y: "Percentage of historical 5Y Regime RS Leader signals across 746 Nifty index equities that delivered positive forward returns over a 120-trading-day institutional holding window.",
   tier1Count: "Equities scoring >= 75/100 across relative strength, trend structure, volume absorption, and operating margin inflection.",
   rsLeader: "Stock generating the highest 20-day excess return (alpha) relative to the Nifty 50 benchmark index.",
   cmp: "Latest adjusted closing market price on NSE in Indian Rupees (INR).",
@@ -49,6 +49,9 @@ function getTierMeta(score) {
 }
 
 function getTriggerBadgeClass(tag) {
+  if (tag.indexOf("Filing:") === 0) {
+    return "bg-amber-500/20 text-amber-200 border-amber-400/50 font-semibold";
+  }
   if (tag.indexOf("RS Divergence") !== -1) {
     return "bg-sky-500/15 text-sky-300 border-sky-500/30";
   }
@@ -64,6 +67,8 @@ function getTriggerBadgeClass(tag) {
 function InfoTip(props) {
   const posClass = props.pos === "top"
     ? "bottom-full mb-2 left-1/2 -translate-x-1/2"
+    : props.pos === "left"
+    ? "top-full mt-2 right-0"
     : "top-full mt-2 right-0 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto";
   return e(
     "span",
@@ -288,13 +293,14 @@ function AlphaVolumeScatterChart(props) {
   const [hovered, setHovered] = React.useState(null);
   const [onlyBreakout, setOnlyBreakout] = React.useState(false);
 
+  const basePool = candidates.slice(0, 120);
   const pts = onlyBreakout
     ? candidates.filter(function (c) { return c.rs_alpha_pct > 0 && c.vol_ratio >= 1.3; })
-    : candidates;
+    : basePool;
 
   const w = 660;
   const h = 320;
-  const padL = 52;
+  const padL = 54;
   const padR = 26;
   const padT = 24;
   const padB = 40;
@@ -302,20 +308,23 @@ function AlphaVolumeScatterChart(props) {
   const plotH = h - padT - padB;
 
   const rsVals = pts.map(function (c) { return c.rs_alpha_pct; });
-  const volVals = pts.map(function (c) { return c.vol_ratio; });
-  const minX = Math.floor(Math.min.apply(null, rsVals.concat(-4)) / 5) * 5;
-  const maxX = Math.ceil((Math.max.apply(null, rsVals.concat(16)) + 2) / 5) * 5;
-  const maxY = Math.ceil(Math.max.apply(null, volVals.concat(2.5)) * 2) / 2;
+  const minX = Math.max(-25, Math.floor(Math.min.apply(null, rsVals.concat(-5)) / 5) * 5);
+  const maxX = Math.min(40, Math.ceil((Math.max.apply(null, rsVals.concat(15)) + 2) / 5) * 5);
+  const maxY = 4.0;
 
-  function toX(v) { return padL + ((v - minX) / Math.max(maxX - minX, 1)) * plotW; }
-  function toY(v) { return padT + plotH - (v / Math.max(maxY, 0.5)) * plotH; }
+  function toX(v) {
+    const clamped = Math.max(minX, Math.min(maxX, v));
+    return padL + ((clamped - minX) / Math.max(maxX - minX, 1)) * plotW;
+  }
+  function toY(v) {
+    const clamped = Math.max(0, Math.min(maxY, v));
+    return padT + plotH - (clamped / maxY) * plotH;
+  }
 
   const zeroX = toX(0);
   const vol13Y = toY(1.3);
-  const xTicks = new Array();
-  for (let gx = minX; gx <= maxX; gx += 10) { xTicks.push(gx); }
-  const yTicks = new Array();
-  for (let gy = 0.5; gy <= maxY; gy += 0.5) { yTicks.push(Number(gy.toFixed(1))); }
+  const xTicks = new Array(-20, -10, 0, 10, 20, 30, 40);
+  const yTicks = new Array(0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0);
 
   return e(
     "div",
@@ -325,16 +334,16 @@ function AlphaVolumeScatterChart(props) {
       { className: "flex flex-wrap items-start justify-between gap-2 mb-3" },
       e("div", null,
         e("h3", { className: "text-sm font-bold text-white flex items-center" },
-          "Institutional Footprint Matrix (20D RS Alpha vs. Volume Surge)",
-          e(InfoTip, { text: "Top-right emerald zone (RS > 0% and Vol >= 1.3x) highlights active FII breakout footprints. Bubble size = OPM %." })
+          "Institutional Footprint Matrix (Top Leaders: 20D RS vs. Vol Surge)",
+          e(InfoTip, { text: "Displays top 120 conviction equities (Y-axis capped at 4.0x+ for clarity). Top-right emerald zone (RS > 0% and Vol >= 1.3x) highlights institutional breakouts." })
         ),
-        e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Hover bubble for live coordinates | Click to open Tearsheet")
+        e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Hover any bubble for exact coordinates | Click to open Tearsheet")
       ),
       e("button", {
         onClick: function () { setOnlyBreakout(!onlyBreakout); },
         className: "px-2.5 py-1 text-[11px] font-semibold rounded-md border " +
           (onlyBreakout ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50" : "bg-slate-950 text-slate-300 border-slate-700")
-      }, onlyBreakout ? "Showing Breakout Zone Only" : "Zoom Breakout Quadrant")
+      }, onlyBreakout ? "Showing All Breakout Zone" : "Zoom Breakout Quadrant")
     ),
     e("div", { className: "min-h-[30px] mb-2 flex items-center px-3 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800 text-xs font-mono" },
       hovered
@@ -361,32 +370,26 @@ function AlphaVolumeScatterChart(props) {
       }),
       yTicks.map(function (ty) {
         const yp = toY(ty);
-        if (yp < padT || yp > padT + plotH) return null;
         return e("g", { key: "gy-" + ty },
           e("line", { x1: padL, y1: yp, x2: w - padR, y2: yp, stroke: "#1e293b", strokeWidth: 1 }),
-          e("text", { x: padL - 8, y: yp + 3, textAnchor: "end", fill: "#94a3b8", fontSize: "10", fontFamily: "monospace" }, ty.toFixed(1) + "x")
+          e("text", { x: padL - 8, y: yp + 3, textAnchor: "end", fill: "#94a3b8", fontSize: "10", fontFamily: "monospace" }, ty === 4.0 ? "4.0x+" : ty.toFixed(1) + "x")
         );
       }),
       e("line", { x1: padL, y1: padT + plotH, x2: w - padR, y2: padT + plotH, stroke: "#475569", strokeWidth: 1.5 }),
       e("line", { x1: padL, y1: padT, x2: padL, y2: padT + plotH, stroke: "#475569", strokeWidth: 1.5 }),
       zeroX >= padL && zeroX <= w - padR ? e("line", { x1: zeroX, y1: padT, x2: zeroX, y2: padT + plotH, stroke: "#64748b", strokeDasharray: "4 4", strokeWidth: 1.5 }) : null,
-      vol13Y >= padT && vol13Y <= padT + plotH
-        ? e("g", null,
-            e("line", { x1: padL, y1: vol13Y, x2: w - padR, y2: vol13Y, stroke: "#c084fc", strokeDasharray: "5 3", strokeWidth: 1.5 }),
-            e("text", { x: padL + 6, y: vol13Y - 5, fill: "#d8b4fe", fontSize: "9", fontFamily: "monospace", fontWeight: "bold" }, "1.30x Institutional Vol Threshold")
-          )
-        : null,
+      e("line", { x1: padL, y1: vol13Y, x2: w - padR, y2: vol13Y, stroke: "#c084fc", strokeDasharray: "5 3", strokeWidth: 1.5 }),
+      e("text", { x: padL + 6, y: vol13Y - 5, fill: "#d8b4fe", fontSize: "9", fontFamily: "monospace", fontWeight: "bold" }, "1.30x Institutional Vol Threshold"),
       e("text", { x: w - padR - 8, y: padT + 15, textAnchor: "end", fill: "#34d399", fontSize: "10", fontWeight: "bold" }, "INSTITUTIONAL BREAKOUT ZONE"),
-      e("text", { x: w - padR - 8, y: padT + plotH - 8, textAnchor: "end", fill: "#38bdf8", fontSize: "9", fontWeight: "bold" }, "STEALTH ACCUMULATION"),
       e("text", { x: w / 2, y: h - 5, textAnchor: "middle", fill: "#cbd5e1", fontSize: "11", fontWeight: "bold" }, "20D Relative Strength Alpha vs Nifty 50 (%)"),
       e("text", { x: 14, y: h / 2, textAnchor: "middle", fill: "#cbd5e1", fontSize: "11", fontWeight: "bold", transform: "rotate(-90 14 " + (h / 2) + ")" }, "5D / 20D Volume Surge (x)"),
-      pts.map(function (c) {
+      pts.map(function (c, idx) {
         const cx = toX(c.rs_alpha_pct);
         const cy = toY(c.vol_ratio);
         const tier = getTierMeta(c.catalyst_score);
-        const rad = Math.max(5.5, Math.min(13, 5 + (c.opm_pct || 0) / 5));
+        const rad = Math.max(5.0, Math.min(11, 4.5 + (c.opm_pct || 0) / 6));
         const isHov = hovered && hovered.symbol === c.symbol;
-        const isOut = c.vol_ratio >= 1.8 || c.rs_alpha_pct >= maxX - 5;
+        const isTop3 = idx < 3;
         return e("g", {
           key: c.symbol,
           className: "cursor-pointer",
@@ -394,10 +397,10 @@ function AlphaVolumeScatterChart(props) {
           onMouseLeave: function () { setHovered(null); },
           onClick: function () { props.onSelectStock(c); }
         },
-          e("circle", { cx: cx, cy: cy, r: isHov ? rad + 3 : rad, fill: tier.hex, fillOpacity: isHov ? 1.0 : 0.85, stroke: isHov ? "#ffffff" : "#020617", strokeWidth: isHov ? 2.5 : 1.5 }),
-          isOut || isHov
+          e("circle", { cx: cx, cy: cy, r: isHov ? rad + 3 : rad, fill: tier.hex, fillOpacity: isHov ? 1.0 : 0.82, stroke: isHov ? "#ffffff" : "#020617", strokeWidth: isHov ? 2.5 : 1.2 }),
+          isTop3 || isHov
             ? e("g", null,
-                e("rect", { x: cx - 34, y: cy - rad - 18, width: 68, height: 14, rx: 3, fill: "#020617", fillOpacity: 0.9, stroke: isHov ? "#38bdf8" : "#334155", strokeWidth: 0.8 }),
+                e("rect", { x: cx - 34, y: cy - rad - 18, width: 68, height: 14, rx: 3, fill: "#020617", fillOpacity: 0.92, stroke: isHov ? "#38bdf8" : "#334155", strokeWidth: 0.8 }),
                 e("text", { x: cx, y: cy - rad - 8, textAnchor: "middle", fill: isHov ? "#38bdf8" : "#f8fafc", fontSize: "9", fontWeight: "bold", fontFamily: "monospace" }, c.symbol)
               )
             : null
@@ -410,7 +413,7 @@ function AlphaVolumeScatterChart(props) {
         e("span", { className: "flex items-center gap-1.5" }, e("span", { className: "w-2.5 h-2.5 rounded-full bg-amber-400" }), "Tier 2 (45-74)"),
         e("span", { className: "flex items-center gap-1.5" }, e("span", { className: "w-2.5 h-2.5 rounded-full bg-slate-500" }), "Tier 3 (<45)")
       ),
-      e("span", { className: "font-mono text-slate-400" }, "Bubble Radius = Operating Margin (OPM %)")
+      e("span", { className: "font-mono text-slate-400" }, "Y-Axis Capped at 4.0x+ | Bubble Size = OPM %")
     )
   );
 }
@@ -595,7 +598,7 @@ e("div", { className: "text-2xl font-bold font-mono text-white mt-0.5" }, "INR "
 e(
 "div",
 { className: "text-right" },
-e("div", { className: "text-xs text-slate-400 mb-1 flex items-center justify-end" }, "Institutional Conviction", e(InfoTip, { text: PARAM_TIPS.conviction })),
+e("div", { className: "text-xs text-slate-400 mb-1 flex items-center justify-end" }, "Institutional Conviction", e(InfoTip, { text: PARAM_TIPS.conviction, pos: "left" })),
 e("span", { className: "inline-block px-3 py-1 text-xs font-semibold rounded-md border " + tier.badge }, tier.label + " (" + row.catalyst_score + ")")
 )
 ),
@@ -615,7 +618,7 @@ e(
 e(
 "div",
 { className: "bg-slate-950/50 border border-slate-800/80 rounded-lg p-3.5" },
-e("div", { className: "text-xs text-slate-400 flex items-center" }, "60D Trend Momentum", e(InfoTip, { text: PARAM_TIPS.mom60d })),
+e("div", { className: "text-xs text-slate-400 flex items-center" }, "60D Trend Momentum", e(InfoTip, { text: PARAM_TIPS.mom60d, pos: "left" })),
 e(
 "div",
 { className: "text-lg font-mono font-bold mt-1 " + (row.ret_60d_pct >= 0 ? "text-sky-400" : "text-rose-400") },
@@ -631,7 +634,7 @@ e("div", { className: "text-lg font-mono font-bold text-purple-300 mt-1" }, row.
 e(
 "div",
 { className: "bg-slate-950/50 border border-slate-800/80 rounded-lg p-3.5" },
-e("div", { className: "text-xs text-slate-400 flex items-center" }, "Operating Margin", e(InfoTip, { text: PARAM_TIPS.opm })),
+e("div", { className: "text-xs text-slate-400 flex items-center" }, "Operating Margin", e(InfoTip, { text: PARAM_TIPS.opm, pos: "left" })),
 e("div", { className: "text-lg font-mono font-bold text-emerald-300 mt-1" }, row.opm_pct.toFixed(1) + "%")
 )
 ),
@@ -651,7 +654,24 @@ sig
 })
 )
 ),
-e(
+(row.filing_headlines && row.filing_headlines.length > 0)
+          ? e(
+              "div",
+              { className: "mt-6 bg-amber-950/25 border border-amber-500/40 rounded-xl p-4" },
+              e("h3", { className: "text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2" }, "Matched NSE Corporate Filing Headlines"),
+              e(
+                "ul",
+                { className: "space-y-2 text-xs text-slate-200" },
+                row.filing_headlines.map(function (fh, i) {
+                  return e("li", { key: i, className: "border-b border-slate-800/70 pb-1.5 last:border-b-0" },
+                    e("span", { className: "font-mono text-[10px] text-amber-400 mr-2" }, fh.date),
+                    fh.headline
+                  );
+                })
+              )
+            )
+          : null,
+        e(
 "div",
 { className: "mt-6 bg-slate-950/60 border border-slate-800 rounded-xl p-4" },
 e("h3", { className: "text-xs font-semibold uppercase tracking-wider text-slate-400" }, "FII Desk Execution Note"),
@@ -1026,7 +1046,7 @@ e(
 { className: "flex items-center gap-3" },
 e("div", { className: "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" }),
 e("span", { className: "text-lg font-bold tracking-tight text-white" }, "STOCKCATALYST"),
-e("span", { className: "hidden md:inline-block text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30" }, "FII ALPHA DESK v1.3.1")
+e("span", { className: "hidden md:inline-block text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30" }, "FII ALPHA DESK v1.8.0")
 ),
 e(
 "div",
@@ -1066,13 +1086,13 @@ e(
 e(KpiCard, {
 title: "5Y Verified Signals",
 value: String(study.total_trades || 0),
-sub: "RS Divergence + Pocket Pivot",
+sub: "746 Nifty Index Equities",
 tip: PARAM_TIPS.signals5y
 }),
 e(KpiCard, {
 title: "5Y Historical Win Rate",
 value: (study.win_rate || 0) + "%",
-sub: "Avg 60D: +" + (study.avg_return_60d || 0) + "%",
+sub: "Avg 120D: +" + (study.avg_return_60d || 0) + "%",
 accent: "text-emerald-400",
 tip: PARAM_TIPS.winRate5y
 }),
