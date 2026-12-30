@@ -1,195 +1,283 @@
 const e = React.createElement;
 
-const PARAM_TIPS = {
-  signals5y: "Total 5-year historical instances across 746 Nifty index stocks where a liquid leader (>=25 Cr turnover, >50-EMA >200-SMA) posted >+15% 60D RS alpha with >2x volume in a confirmed Nifty uptrend.",
-  winRate5y: "Percentage of historical 5Y Regime RS Leader signals across 746 Nifty index equities that delivered positive forward returns over a 120-trading-day institutional holding window.",
-  tier1Count: "Equities scoring >= 75/100 across relative strength, trend structure, volume absorption, and operating margin inflection.",
-  rsLeader: "Stock generating the highest 20-day excess return (alpha) relative to the Nifty 50 benchmark index.",
-  cmp: "Latest adjusted closing market price on NSE in Indian Rupees (INR).",
-  rsAlpha: "20-Day Relative Strength Alpha = Stock 20D Return minus Nifty 50 20D Return. Positive values show institutional accumulation insulated from index drag.",
-  mom60d: "60-Day Trend Momentum: cumulative price return over ~3 months confirming sustained Stage-2 institutional uptrend.",
-  volSurge: "5-Day average volume divided by prior 20-Day average volume. Readings > 1.30x indicate abnormal institutional block participation.",
-  opm: "Operating Profit Margin (EBITDA/Operating Margin %). High or expanding OPM signals pricing power and operating leverage.",
-  conviction: "Composite 0-100 institutional score combining RS Divergence (30), 50-EMA Trend (20), Volume Accumulation (20), High OPM (15), and Revenue Inflection (15)."
+const HELP_TEXT = {
+  bestSector: "The sector with the highest share of stocks breaking out on strong buying volume right now. Big winners usually move together by sector first.",
+  earlyBreakouts: "Stocks scoring 75+ out of 100: beating the Nifty 50, trading above key moving averages, with above-average buying volume or fresh company orders.",
+  liveFilings: "Stocks that recently filed real business news on NSE/BSE such as new order wins, USFDA approvals, capacity expansion, or demergers.",
+  backtestWin: "Tested across 746 NSE stocks over 5 years (1,790 trades): 64.41% of these setups were higher after 6 months, with an average gain of +18.02%.",
+  sectorHeatmap: "Click any sector box to filter the screener to that industry. Green boxes are beating the Nifty 50 with active breakouts.",
+  catalystDrivers: "Shows which exact triggers are active across the market today. Click any bar to list the stocks firing that trigger.",
+  sectorBreadth: "Compares all NSE sectors by average 1-month return vs Nifty 50 and how many stocks in each sector are in a strong uptrend.",
+  topSetups: "Top 10 stocks combining strong price momentum, heavy buying volume, healthy profit margins, and fresh business catalysts. Click any row for full details.",
+  cmp: "Current Market Price in Rupees (INR).",
+  vsNifty: "How much this stock gained or lost compared to the Nifty 50 over the last 1 month (20 trading days).",
+  gain3m: "Total price return over the last 3 months (60 trading days).",
+  volume: "Recent 5-day average volume compared to 20-day average volume. Above 1.3x means buyers are stepping in aggressively.",
+  margin: "Operating Profit Margin (%): higher margins show stronger business quality and pricing power.",
+  score: "Setup Score (0 to 100): combines price strength, buying volume, profit margin, and fresh NSE announcements. 75+ = Strong Early Breakout."
 };
 
-function formatInr(val) {
-  return Number(val || 0).toLocaleString("en-IN", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
+function InfoTip(props) {
+  const [open, setOpen] = React.useState(false);
+  const posClass = props.pos === "left"
+    ? "top-full mt-2 right-0"
+    : "top-full mt-2 left-1/2 -translate-x-1/2";
+  return e(
+    "span",
+    {
+      className: "relative inline-flex items-center ml-1.5 align-middle",
+      onMouseEnter: function () { setOpen(true); },
+      onMouseLeave: function () { setOpen(false); },
+      onClick: function (ev) { ev.stopPropagation(); setOpen(!open); }
+    },
+    e(
+      "button",
+      {
+        type: "button",
+        "aria-label": "Explanation",
+        className: "w-4 h-4 rounded-full bg-slate-800 hover:bg-sky-500/30 text-slate-300 hover:text-sky-200 border border-slate-600 text-[10px] font-bold inline-flex items-center justify-center"
+      },
+      "?"
+    ),
+    open
+      ? e(
+          "div",
+          {
+            className: "fixed sm:absolute z-50 w-64 p-3 rounded-lg bg-slate-950 border border-slate-700 shadow-2xl text-[11px] font-normal normal-case tracking-normal text-slate-200 leading-relaxed pointer-events-none " + posClass
+          },
+          props.text
+        )
+      : null
+  );
 }
 
-function getTierMeta(score) {
+function formatInr(val) {
+  if (val === null || val === undefined || isNaN(val)) return "--";
+  return "Rs " + Number(val).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function exportWatchlistCsv(rows, prefix) {
+  const headers = new Array(
+    "Symbol",
+    "TradingView_Symbol",
+    "Company",
+    "Sector",
+    "Price_INR",
+    "Vs_Nifty_1M_Pct",
+    "Return_3M_Pct",
+    "Volume_vs_Avg",
+    "Profit_Margin_Pct",
+    "Setup_Score",
+    "Catalysts",
+    "Latest_NSE_Filings"
+  );
+  function esc(v) {
+    return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  }
+  const lines = new Array(headers.join(","));
+  rows.forEach(function (r) {
+    const headlines = (r.filing_headlines || new Array())
+      .map(function (h) { return (h.date || "") + " " + (h.headline || ""); })
+      .join(" | ");
+    lines.push(new Array(
+      esc(r.symbol),
+      esc("NSE:" + r.symbol),
+      esc(r.name),
+      esc(r.sector),
+      Number(r.price || 0).toFixed(2),
+      Number(r.rs_alpha_pct || 0).toFixed(2),
+      Number(r.ret_60d_pct || 0).toFixed(2),
+      Number(r.vol_ratio || 0).toFixed(2),
+      Number(r.opm_pct || 0).toFixed(1),
+      Number(r.catalyst_score || 0),
+      esc((r.signals || new Array()).join("; ")),
+      esc(headlines)
+    ).join(","));
+  });
+  const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "stockcatalyst_" + prefix + "_" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function toPlainSignal(tag) {
+  const map = {
+    "RS Divergence": "Beating Nifty 50",
+    "Above 50 EMA": "Price Above 50-Day Avg",
+    "Volume Pocket Pivot": "Heavy Buying Volume",
+    "High Operating Margin": "High Profit Margin (15%+)",
+    "Revenue Inflection": "Sales Growth Picking Up",
+    "Base Consolidation": "Building Base"
+  };
+  return map[tag] || tag;
+}
+
+function getScoreBadge(score) {
   if (score >= 75) {
     return {
-      id: "T1",
-      label: "Tier 1: Breakout",
-      badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      bar: "bg-emerald-400",
-      hex: "#34d399"
+      label: "Strong Setup",
+      badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
     };
   }
   if (score >= 45) {
     return {
-      id: "T2",
-      label: "Tier 2: Accumulation",
-      badge: "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      bar: "bg-amber-400",
-      hex: "#fbbf24"
+      label: "Watchlist",
+      badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/40"
     };
   }
   return {
-    id: "T3",
-    label: "Tier 3: Watchlist",
-    badge: "bg-slate-800 text-slate-300 border-slate-700",
-    bar: "bg-slate-500",
-    hex: "#64748b"
+    label: "Early / Quiet",
+    badgeClass: "bg-slate-800 text-slate-400 border-slate-700"
   };
 }
 
-function getTriggerBadgeClass(tag) {
+function getSignalBadgeClass(tag) {
   if (tag.indexOf("Filing:") === 0) {
     return "bg-amber-500/20 text-amber-200 border-amber-400/50 font-semibold";
   }
-  if (tag.indexOf("RS Divergence") !== -1) {
-    return "bg-sky-500/15 text-sky-300 border-sky-500/30";
-  }
-  if (tag.indexOf("Volume") !== -1) {
-    return "bg-purple-500/15 text-purple-300 border-purple-500/30";
-  }
-  if (tag.indexOf("Margin") !== -1 || tag.indexOf("Revenue") !== -1) {
+  if (tag === "RS Divergence" || tag === "Volume Pocket Pivot") {
     return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
   }
-  return "bg-slate-800/90 text-slate-300 border-slate-700";
+  return "bg-sky-500/15 text-sky-300 border-sky-500/30";
 }
-
-function InfoTip(props) {
-  const posClass = props.pos === "top"
-    ? "bottom-full mb-2 left-1/2 -translate-x-1/2"
-    : props.pos === "left"
-    ? "top-full mt-2 right-0"
-    : "top-full mt-2 right-0 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto";
-  return e(
-    "span",
-    {
-      className: "relative inline-flex items-center ml-1.5 group cursor-help align-middle",
-      onClick: function (ev) { ev.stopPropagation(); }
-    },
-    e(
-      "span",
-      { className: "w-4 h-4 rounded-full bg-slate-800 border border-slate-600 text-[10px] font-mono font-bold text-slate-300 inline-flex items-center justify-center group-hover:border-sky-400 group-hover:text-sky-300 transition-colors" },
-      "?"
-    ),
-    e(
-      "span",
-      { className: "pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute z-50 w-64 p-2.5 rounded-lg bg-slate-950 border border-sky-500/40 shadow-2xl text-[11px] font-normal normal-case tracking-normal leading-relaxed text-slate-200 whitespace-normal text-left " + posClass },
-      props.text
-    )
-  );
-}
-
-function KpiCard(props) {
-  return e(
-    "div",
-    { className: "bg-slate-900/90 border border-slate-800/90 rounded-xl p-4 shadow-sm hover:border-slate-700 transition-colors" },
-    e(
-      "div",
-      { className: "flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400" },
-      e("span", null, props.title),
-      props.tip ? e(InfoTip, { text: props.tip }) : null
-    ),
-    e(
-      "div",
-      { className: "mt-2 flex items-baseline justify-between gap-2" },
-      e("span", { className: "text-2xl font-bold font-mono tracking-tight " + (props.accent || "text-white") }, props.value),
-      props.sub ? e("span", { className: "text-xs text-slate-400 font-medium truncate" }, props.sub) : null
-    )
-  );
-}
-
-function SectorParticipationChart(props) {
+function SectorHeatmapGrid(props) {
   const candidates = props.candidates || new Array();
+  const selectedSector = props.selectedSector || "ALL";
   const map = {};
   candidates.forEach(function (c) {
-    const s = c.sector || "Unclassified";
-    if (!map[s]) map[s] = { sector: s, count: 0, sumRs: 0, tier1: 0 };
+    const s = c.sector || "Other";
+    if (!map[s]) map[s] = { sector: s, count: 0, strong: 0, rsSum: 0 };
     map[s].count += 1;
-    map[s].sumRs += Number(c.rs_alpha_pct || 0);
-    if (c.catalyst_score >= 75) map[s].tier1 += 1;
+    map[s].rsSum += Number(c.rs_alpha_pct || 0);
+    if (c.catalyst_score >= 75) map[s].strong += 1;
   });
 
-  const rows = Object.keys(map)
-    .map(function (k) {
-      const item = map[k];
-      return {
-        sector: item.sector,
-        count: item.count,
-        tier1: item.tier1,
-        avgRs: item.count ? item.sumRs / item.count : 0
-      };
+  const sectors = Object.values(map)
+    .filter(function (t) { return t.sector !== "Unclassified" && t.count >= 5; })
+    .map(function (t) {
+      t.avgRs = t.rsSum / Math.max(t.count, 1);
+      t.score = t.strong * 5 + t.avgRs * 3;
+      return t;
     })
-    .sort(function (a, b) { return b.avgRs - a.avgRs; });
-
-  const absVals = rows.map(function (r) { return Math.abs(r.avgRs); });
-  absVals.push(5);
-  const maxAbs = Math.max.apply(null, absVals);
+    .sort(function (a, b) { return b.score - a.score; });
 
   return e(
     "div",
-    { className: "bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between" },
+    { className: "bg-slate-900 border border-slate-800 rounded-xl p-5" },
     e(
       "div",
-      { className: "flex items-center justify-between mb-4" },
-      e(
-        "div",
-        null,
-        e("h3", { className: "text-sm font-bold text-white flex items-center" },
-          "Sector Alpha & Institutional Participation",
-          e(InfoTip, { text: "PowerBI Cross-Filter Visual: Compares average 20D RS Alpha (%) and constituent count across sectors. Click any bar to filter the dashboard." })
+      { className: "flex items-center justify-between mb-3" },
+      e("div", null,
+        e("h3", { className: "text-base font-bold text-white flex items-center" },
+          "1. Which Sectors Are Leading Right Now",
+          e(InfoTip, { text: HELP_TEXT.sectorHeatmap })
         ),
-        e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Click a sector bar to cross-filter equities")
+        e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Click any sector box to filter stocks in that industry")
       ),
-      props.selectedSector !== "ALL"
+      selectedSector !== "ALL"
         ? e("button", {
             onClick: function () { props.onSelectSector("ALL"); },
-            className: "text-xs px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40"
-          }, "Clear: " + props.selectedSector)
+            className: "px-2.5 py-1 text-xs font-semibold rounded bg-slate-800 text-sky-300 border border-slate-700 hover:bg-slate-700"
+          }, "Show All Sectors")
         : null
     ),
     e(
       "div",
-      { className: "space-y-3" },
+      { className: "grid grid-cols-2 sm:grid-cols-3 gap-2.5" },
+      sectors.map(function (t) {
+        const isSel = selectedSector === t.sector;
+        const cardTone = t.avgRs >= 1.5
+          ? "bg-emerald-500/15 border-emerald-500/40 hover:border-emerald-400"
+          : t.avgRs >= 0
+          ? "bg-sky-500/15 border-sky-500/40 hover:border-sky-400"
+          : "bg-slate-950/80 border-slate-800 hover:border-slate-600";
+        return e(
+          "button",
+          {
+            key: t.sector,
+            onClick: function () { props.onSelectSector(isSel ? "ALL" : t.sector); },
+            className: "p-3 rounded-lg border text-left transition-all " + cardTone + (isSel ? " ring-2 ring-white" : "")
+          },
+          e("div", { className: "text-xs font-bold text-white truncate" }, t.sector),
+          e("div", { className: "mt-1.5 flex items-baseline justify-between" },
+            e("span", { className: "text-sm font-extrabold font-mono " + (t.avgRs >= 0 ? "text-emerald-400" : "text-rose-400") },
+              (t.avgRs >= 0 ? "+" : "") + t.avgRs.toFixed(1) + "% vs Nifty"
+            ),
+            e("span", { className: "text-[11px] font-mono text-slate-300" }, t.strong + " strong")
+          ),
+          e("div", { className: "text-[11px] text-slate-400 mt-0.5" }, t.count + " stocks tracked")
+        );
+      })
+    )
+  );
+}
+
+function CatalystDriversCard(props) {
+  const candidates = props.candidates || new Array();
+  const activeSignal = props.activeSignal || "ALL";
+  const counts = {};
+
+  candidates.forEach(function (c) {
+    (c.signals || new Array()).forEach(function (sig) {
+      if (sig === "Base Consolidation") return;
+      counts[sig] = (counts[sig] || 0) + 1;
+    });
+  });
+
+  const rows = Object.keys(counts)
+    .map(function (k) { return { raw: k, label: toPlainSignal(k), count: counts[k] }; })
+    .sort(function (a, b) { return b.count - a.count; })
+    .slice(0, 7);
+
+  const maxVal = Math.max.apply(null, rows.map(function (r) { return r.count; }).concat(1));
+
+  return e(
+    "div",
+    { className: "bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between" },
+    e(
+      "div",
+      { className: "flex items-center justify-between mb-3" },
+      e("div", null,
+        e("h3", { className: "text-base font-bold text-white flex items-center" },
+          "2. What Is Moving Stocks Today",
+          e(InfoTip, { text: HELP_TEXT.catalystDrivers })
+        ),
+        e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Click any catalyst bar to see matching stocks")
+      ),
+      activeSignal !== "ALL"
+        ? e("button", {
+            onClick: function () { props.onSelectSignal("ALL"); },
+            className: "px-2.5 py-1 text-xs font-semibold rounded bg-slate-800 text-amber-300 border border-slate-700"
+          }, "Clear Filter")
+        : null
+    ),
+    e(
+      "div",
+      { className: "space-y-3 my-auto" },
       rows.map(function (r) {
-        const pct = Math.min(100, Math.round((Math.abs(r.avgRs) / maxAbs) * 100));
-        const active = props.selectedSector === r.sector;
+        const pct = Math.max(8, Math.round((r.count / maxVal) * 100));
+        const isFiling = r.raw.indexOf("Filing:") === 0;
+        const isSel = activeSignal === r.raw;
         return e(
           "div",
           {
-            key: r.sector,
-            onClick: function () { props.onSelectSector(active ? "ALL" : r.sector); },
-            className: "cursor-pointer group p-2 rounded-lg border transition-colors " +
-              (active ? "bg-sky-950/40 border-sky-500/50" : "bg-slate-950/40 border-slate-800/70 hover:border-slate-700")
+            key: r.raw,
+            onClick: function () { props.onSelectSignal(isSel ? "ALL" : r.raw); },
+            className: "p-2 rounded-lg cursor-pointer transition-colors " + (isSel ? "bg-slate-800 ring-1 ring-sky-400" : "hover:bg-slate-800/50")
           },
-          e(
-            "div",
-            { className: "flex items-center justify-between text-xs mb-1.5" },
-            e("span", { className: "font-semibold text-slate-200 group-hover:text-sky-300" }, r.sector),
-            e(
-              "div",
-              { className: "flex items-center gap-3 font-mono" },
-              e("span", { className: "text-slate-400" }, r.count + " stocks (" + r.tier1 + " T1)"),
-              e("span", { className: r.avgRs >= 0 ? "text-emerald-400 font-bold" : "text-rose-400 font-bold" },
-                (r.avgRs >= 0 ? "+" : "") + r.avgRs.toFixed(2) + "%"
-              )
-            )
+          e("div", { className: "flex items-center justify-between text-xs mb-1.5" },
+            e("span", { className: "font-semibold " + (isFiling ? "text-amber-300" : "text-slate-100") }, r.label),
+            e("span", { className: "font-mono font-bold text-slate-300" }, r.count + " stocks")
           ),
-          e(
-            "div",
-            { className: "w-full h-2 bg-slate-800 rounded-full overflow-hidden" },
+          e("div", { className: "w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800" },
             e("div", {
-              className: "h-full rounded-full transition-all duration-300 " + (r.avgRs >= 0 ? "bg-gradient-to-r from-sky-500 to-emerald-400" : "bg-rose-500"),
-              style: { width: Math.max(6, pct) + "%" }
+              className: "h-full rounded-full " + (isFiling ? "bg-amber-400" : "bg-sky-400"),
+              style: { width: pct + "%" }
             })
           )
         );
@@ -198,557 +286,297 @@ function SectorParticipationChart(props) {
   );
 }
 
-function ConvictionDonutChart(props) {
-  const candidates = props.candidates || new Array();
-  const total = candidates.length || 1;
-  const t1 = candidates.filter(function (c) { return c.catalyst_score >= 75; }).length;
-  const t2 = candidates.filter(function (c) { return c.catalyst_score >= 45 && c.catalyst_score < 75; }).length;
-  const t3 = candidates.filter(function (c) { return c.catalyst_score < 45; }).length;
-
-  const slices = new Array(
-    { key: 75, label: "Tier 1: Breakout (75+)", count: t1, color: "#34d399", dot: "bg-emerald-400" },
-    { key: 45, label: "Tier 2: Accumulation (45-74)", count: t2, color: "#fbbf24", dot: "bg-amber-400" },
-    { key: 0, label: "Tier 3: Watchlist (<45)", count: t3, color: "#64748b", dot: "bg-slate-500" }
-  );
-
-  const r = 52;
-  const circ = 2 * Math.PI * r;
-  let offset = 0;
+function TopBreakoutListCard(props) {
+  const topList = (props.candidates || new Array()).slice(0, 10);
 
   return e(
     "div",
-    { className: "bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col justify-between" },
+    { className: "bg-slate-900 border border-slate-800 rounded-xl p-5" },
     e(
       "div",
-      null,
-      e("h3", { className: "text-sm font-bold text-white flex items-center" },
-        "Conviction Tier Distribution",
-        e(InfoTip, { text: "Breakdown of screened NSE equities by composite institutional score. Click a legend row to filter by minimum score." })
-      ),
-      e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Participation breadth across conviction tiers")
-    ),
-    e(
-      "div",
-      { className: "flex flex-col sm:flex-row items-center justify-around gap-6 my-auto py-4" },
-      e(
-        "div",
-        { className: "relative w-36 h-36 flex items-center justify-center" },
-        e(
-          "svg",
-          { className: "w-36 h-36 -rotate-90", viewBox: "0 0 140 140" },
-e("circle", { cx: 70, cy: 70, r: r, fill: "transparent", stroke: "#1e293b", strokeWidth: 16 }),
-slices.map(function (s) {
-const len = (s.count / total) * circ;
-const dash = len + " " + (circ - len);
-const curOffset = -offset;
-offset += len;
-if (s.count === 0) return null;
-return e("circle", {
-key: s.label,
-cx: 70,
-cy: 70,
-r: r,
-fill: "transparent",
-stroke: s.color,
-strokeWidth: 16,
-strokeDasharray: dash,
-strokeDashoffset: curOffset
-});
-})
-),
-e(
-"div",
-{ className: "absolute inset-0 flex flex-col items-center justify-center text-center" },
-e("span", { className: "text-2xl font-bold font-mono text-white" }, candidates.length),
-e("span", { className: "text-[10px] uppercase tracking-wider text-slate-400" }, "Equities")
-)
-),
-e(
-"div",
-{ className: "flex-1 w-full space-y-2.5" },
-slices.map(function (s) {
-const share = Math.round((s.count / total) * 100);
-return e(
-"div",
-{
-key: s.label,
-onClick: function () { props.onSelectMinScore(s.key); },
-className: "flex items-center justify-between p-2 rounded-lg bg-slate-950/50 border border-slate-800/80 hover:border-slate-700 cursor-pointer text-xs"
-},
-e(
-"div",
-{ className: "flex items-center gap-2" },
-e("span", { className: "w-2.5 h-2.5 rounded-full " + s.dot }),
-e("span", { className: "text-slate-200 font-medium" }, s.label)
-),
-e("span", { className: "font-mono text-slate-300 font-semibold" }, s.count + " (" + share + "%)")
-);
-})
-)
-)
-);
-}
-function AlphaVolumeScatterChart(props) {
-  const candidates = props.candidates || new Array();
-  const [hovered, setHovered] = React.useState(null);
-  const [onlyBreakout, setOnlyBreakout] = React.useState(false);
-
-  const basePool = candidates.slice(0, 120);
-  const pts = onlyBreakout
-    ? candidates.filter(function (c) { return c.rs_alpha_pct > 0 && c.vol_ratio >= 1.3; })
-    : basePool;
-
-  const w = 660;
-  const h = 320;
-  const padL = 54;
-  const padR = 26;
-  const padT = 24;
-  const padB = 40;
-  const plotW = w - padL - padR;
-  const plotH = h - padT - padB;
-
-  const rsVals = pts.map(function (c) { return c.rs_alpha_pct; });
-  const minX = Math.max(-25, Math.floor(Math.min.apply(null, rsVals.concat(-5)) / 5) * 5);
-  const maxX = Math.min(40, Math.ceil((Math.max.apply(null, rsVals.concat(15)) + 2) / 5) * 5);
-  const maxY = 4.0;
-
-  function toX(v) {
-    const clamped = Math.max(minX, Math.min(maxX, v));
-    return padL + ((clamped - minX) / Math.max(maxX - minX, 1)) * plotW;
-  }
-  function toY(v) {
-    const clamped = Math.max(0, Math.min(maxY, v));
-    return padT + plotH - (clamped / maxY) * plotH;
-  }
-
-  const zeroX = toX(0);
-  const vol13Y = toY(1.3);
-  const xTicks = new Array(-20, -10, 0, 10, 20, 30, 40);
-  const yTicks = new Array(0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0);
-
-  return e(
-    "div",
-    { className: "bg-slate-900/95 border border-slate-800 rounded-xl p-5 flex flex-col justify-between shadow-lg" },
-    e(
-      "div",
-      { className: "flex flex-wrap items-start justify-between gap-2 mb-3" },
+      { className: "flex items-center justify-between mb-3" },
       e("div", null,
-        e("h3", { className: "text-sm font-bold text-white flex items-center" },
-          "Institutional Footprint Matrix (Top Leaders: 20D RS vs. Vol Surge)",
-          e(InfoTip, { text: "Displays top 120 conviction equities (Y-axis capped at 4.0x+ for clarity). Top-right emerald zone (RS > 0% and Vol >= 1.3x) highlights institutional breakouts." })
+        e("h3", { className: "text-base font-bold text-white flex items-center" },
+          "3. Top 10 Early Breakout Stocks Today",
+          e(InfoTip, { text: HELP_TEXT.topSetups })
         ),
-        e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Hover any bubble for exact coordinates | Click to open Tearsheet")
-      ),
-      e("button", {
-        onClick: function () { setOnlyBreakout(!onlyBreakout); },
-        className: "px-2.5 py-1 text-[11px] font-semibold rounded-md border " +
-          (onlyBreakout ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50" : "bg-slate-950 text-slate-300 border-slate-700")
-      }, onlyBreakout ? "Showing All Breakout Zone" : "Zoom Breakout Quadrant")
-    ),
-    e("div", { className: "min-h-[30px] mb-2 flex items-center px-3 py-1.5 rounded-lg bg-slate-950/90 border border-slate-800 text-xs font-mono" },
-      hovered
-        ? e("div", { className: "flex flex-wrap items-center gap-3 text-slate-200" },
-            e("span", { className: "font-bold text-sky-300" }, hovered.symbol),
-            e("span", { className: hovered.rs_alpha_pct >= 0 ? "text-emerald-400" : "text-rose-400" },
-              "20D RS: " + (hovered.rs_alpha_pct >= 0 ? "+" : "") + hovered.rs_alpha_pct.toFixed(2) + "%"
-            ),
-            e("span", { className: "text-purple-300" }, "Vol: " + hovered.vol_ratio.toFixed(2) + "x"),
-            e("span", { className: "text-amber-300" }, "OPM: " + hovered.opm_pct.toFixed(1) + "%"),
-            e("span", { className: "text-slate-400" }, "Score: " + hovered.catalyst_score + "/100")
-          )
-        : e("span", { className: "text-slate-400 text-[11px]" }, "Cursor Readout: Hover over any bubble to inspect exact alpha and volume coordinates")
-    ),
-    e("svg", { className: "w-full h-72 select-none", viewBox: "0 0 " + w + " " + h },
-      e("rect", { x: Math.max(padL, zeroX), y: padT, width: Math.max(0, w - padR - Math.max(padL, zeroX)), height: Math.max(0, vol13Y - padT), fill: "rgba(16, 185, 129, 0.12)", rx: 4 }),
-      xTicks.map(function (tx) {
-        const xp = toX(tx);
-        if (xp < padL || xp > w - padR) return null;
-        return e("g", { key: "gx-" + tx },
-          e("line", { x1: xp, y1: padT, x2: xp, y2: padT + plotH, stroke: "#1e293b", strokeWidth: 1 }),
-          e("text", { x: xp, y: padT + plotH + 15, textAnchor: "middle", fill: "#94a3b8", fontSize: "10", fontFamily: "monospace" }, (tx > 0 ? "+" : "") + tx + "%")
-        );
-      }),
-      yTicks.map(function (ty) {
-        const yp = toY(ty);
-        return e("g", { key: "gy-" + ty },
-          e("line", { x1: padL, y1: yp, x2: w - padR, y2: yp, stroke: "#1e293b", strokeWidth: 1 }),
-          e("text", { x: padL - 8, y: yp + 3, textAnchor: "end", fill: "#94a3b8", fontSize: "10", fontFamily: "monospace" }, ty === 4.0 ? "4.0x+" : ty.toFixed(1) + "x")
-        );
-      }),
-      e("line", { x1: padL, y1: padT + plotH, x2: w - padR, y2: padT + plotH, stroke: "#475569", strokeWidth: 1.5 }),
-      e("line", { x1: padL, y1: padT, x2: padL, y2: padT + plotH, stroke: "#475569", strokeWidth: 1.5 }),
-      zeroX >= padL && zeroX <= w - padR ? e("line", { x1: zeroX, y1: padT, x2: zeroX, y2: padT + plotH, stroke: "#64748b", strokeDasharray: "4 4", strokeWidth: 1.5 }) : null,
-      e("line", { x1: padL, y1: vol13Y, x2: w - padR, y2: vol13Y, stroke: "#c084fc", strokeDasharray: "5 3", strokeWidth: 1.5 }),
-      e("text", { x: padL + 6, y: vol13Y - 5, fill: "#d8b4fe", fontSize: "9", fontFamily: "monospace", fontWeight: "bold" }, "1.30x Institutional Vol Threshold"),
-      e("text", { x: w - padR - 8, y: padT + 15, textAnchor: "end", fill: "#34d399", fontSize: "10", fontWeight: "bold" }, "INSTITUTIONAL BREAKOUT ZONE"),
-      e("text", { x: w / 2, y: h - 5, textAnchor: "middle", fill: "#cbd5e1", fontSize: "11", fontWeight: "bold" }, "20D Relative Strength Alpha vs Nifty 50 (%)"),
-      e("text", { x: 14, y: h / 2, textAnchor: "middle", fill: "#cbd5e1", fontSize: "11", fontWeight: "bold", transform: "rotate(-90 14 " + (h / 2) + ")" }, "5D / 20D Volume Surge (x)"),
-      pts.map(function (c, idx) {
-        const cx = toX(c.rs_alpha_pct);
-        const cy = toY(c.vol_ratio);
-        const tier = getTierMeta(c.catalyst_score);
-        const rad = Math.max(5.0, Math.min(11, 4.5 + (c.opm_pct || 0) / 6));
-        const isHov = hovered && hovered.symbol === c.symbol;
-        const isTop3 = idx < 3;
-        return e("g", {
-          key: c.symbol,
-          className: "cursor-pointer",
-          onMouseEnter: function () { setHovered(c); },
-          onMouseLeave: function () { setHovered(null); },
-          onClick: function () { props.onSelectStock(c); }
-        },
-          e("circle", { cx: cx, cy: cy, r: isHov ? rad + 3 : rad, fill: tier.hex, fillOpacity: isHov ? 1.0 : 0.82, stroke: isHov ? "#ffffff" : "#020617", strokeWidth: isHov ? 2.5 : 1.2 }),
-          isTop3 || isHov
-            ? e("g", null,
-                e("rect", { x: cx - 34, y: cy - rad - 18, width: 68, height: 14, rx: 3, fill: "#020617", fillOpacity: 0.92, stroke: isHov ? "#38bdf8" : "#334155", strokeWidth: 0.8 }),
-                e("text", { x: cx, y: cy - rad - 8, textAnchor: "middle", fill: isHov ? "#38bdf8" : "#f8fafc", fontSize: "9", fontWeight: "bold", fontFamily: "monospace" }, c.symbol)
-              )
-            : null
-        );
-      })
-    ),
-    e("div", { className: "mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400" },
-      e("div", { className: "flex items-center gap-4" },
-        e("span", { className: "flex items-center gap-1.5" }, e("span", { className: "w-2.5 h-2.5 rounded-full bg-emerald-400" }), "Tier 1 (75+)"),
-        e("span", { className: "flex items-center gap-1.5" }, e("span", { className: "w-2.5 h-2.5 rounded-full bg-amber-400" }), "Tier 2 (45-74)"),
-        e("span", { className: "flex items-center gap-1.5" }, e("span", { className: "w-2.5 h-2.5 rounded-full bg-slate-500" }), "Tier 3 (<45)")
-      ),
-      e("span", { className: "font-mono text-slate-400" }, "Y-Axis Capped at 4.0x+ | Bubble Size = OPM %")
-    )
-  );
-}
-function TopLeadersTrendChart(props) {
-  const top10 = (props.candidates || new Array()).slice(0, 10);
-  const compVals = top10.map(function (c) { return Math.max(Math.abs(c.rs_alpha_pct), Math.abs(c.ret_60d_pct)); });
-  compVals.push(10);
-  const maxVal = Math.max.apply(null, compVals);
-
-  return e(
-    "div",
-    { className: "bg-slate-900/95 border border-slate-800 rounded-xl p-5 shadow-lg" },
-    e(
-      "div",
-      { className: "flex items-center justify-between mb-4" },
-      e("div", null,
-        e("h3", { className: "text-sm font-bold text-white flex items-center" },
-          "Top 10 Catalyst Leaders: 20D RS Alpha vs. 60D Trend",
-          e(InfoTip, { text: "Dual-bar comparison of 20D RS Alpha against 60D Momentum. Rose bars indicate negative 60D trend." })
-        ),
-        e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Click any leader row to open institutional tearsheet")
-      ),
-      e("div", { className: "flex items-center gap-3 text-[11px]" },
-        e("span", { className: "flex items-center gap-1.5 text-emerald-300" }, e("span", { className: "w-2.5 h-2.5 rounded-xs bg-emerald-400" }), "20D RS"),
-        e("span", { className: "flex items-center gap-1.5 text-sky-300" }, e("span", { className: "w-2.5 h-2.5 rounded-xs bg-sky-400" }), "+60D"),
-        e("span", { className: "flex items-center gap-1.5 text-rose-300" }, e("span", { className: "w-2.5 h-2.5 rounded-xs bg-rose-400" }), "-60D")
-      )
-    ),
-    e(
-      "div",
-      { className: "space-y-2.5" },
-      top10.map(function (c) {
-        const wRs = Math.min(100, Math.round((Math.abs(c.rs_alpha_pct) / maxVal) * 100));
-        const w60 = Math.min(100, Math.round((Math.abs(c.ret_60d_pct) / maxVal) * 100));
-        const bar60Color = c.ret_60d_pct >= 0 ? "bg-sky-400" : "bg-rose-400";
-        return e("div", {
-          key: c.symbol,
-          onClick: function () { props.onSelectStock(c); },
-          className: "p-2 rounded-lg bg-slate-950/50 border border-slate-800/80 hover:border-slate-700 cursor-pointer"
-        },
-          e("div", { className: "flex items-center justify-between text-xs mb-1" },
-            e("span", { className: "font-bold text-white" }, c.symbol + " ", e("span", { className: "font-normal text-slate-400" }, "(" + c.sector + ")")),
-            e("span", { className: "font-mono text-slate-300" },
-              "RS: " + (c.rs_alpha_pct >= 0 ? "+" : "") + c.rs_alpha_pct.toFixed(1) + "% | 60D: " + (c.ret_60d_pct >= 0 ? "+" : "") + c.ret_60d_pct.toFixed(1) + "%"
-            )
-          ),
-          e("div", { className: "space-y-1" },
-            e("div", { className: "w-full h-1.5 bg-slate-800 rounded-full overflow-hidden" },
-              e("div", { className: "h-full bg-emerald-400 rounded-full", style: { width: Math.max(3, wRs) + "%" } })
-            ),
-            e("div", { className: "w-full h-1.5 bg-slate-800 rounded-full overflow-hidden" },
-              e("div", { className: "h-full rounded-full " + bar60Color, style: { width: Math.max(3, w60) + "%" } })
-            )
-          )
-        );
-      })
-    )
-  );
-}
-function AlphaPlaybookGuide() {
-  const [open, setOpen] = React.useState(true);
-  const steps = new Array(
-    {
-      num: "01",
-      title: "Isolate Rotating Sectors",
-      accent: "text-sky-400 border-sky-500/40 bg-sky-500/10",
-      desc: "Start with Sector Alpha & Institutional Participation. Click the highest RS-alpha sector bar to cross-filter equities insulated from Nifty drawdowns."
-    },
-    {
-      num: "02",
-      title: "Target Breakout Quadrant",
-      accent: "text-emerald-400 border-emerald-500/40 bg-emerald-500/10",
-      desc: "In the Institutional Footprint Matrix, prioritize large bubbles in the top-right emerald zone (20D RS Alpha > 0% + Volume Surge >= 1.30x)."
-    },
-    {
-      num: "03",
-      title: "Confirm Dual-Horizon Trend",
-      accent: "text-purple-300 border-purple-500/40 bg-purple-500/10",
-      desc: "Verify in Top 10 Catalyst Leaders that both 20D RS Alpha (emerald) and 60D Trend (sky) are positive - filtering out dead-cat bounces."
-    },
-    {
-      num: "04",
-      title: "Verify Filings & Execute",
-      accent: "text-amber-300 border-amber-500/40 bg-amber-500/10",
-      desc: "Click any bubble or screener row to inspect its Tearsheet Drawer. Cross-check BSE/NSE announcements (orders, USFDA, capex) before sizing."
-    }
-  );
-
-  return e(
-    "section",
-    { className: "mt-6 bg-gradient-to-r from-slate-900 via-slate-900/95 to-sky-950/30 border border-slate-800 rounded-xl p-4 shadow-md" },
-    e(
-      "div",
-      { className: "flex items-center justify-between gap-4" },
-      e(
-        "div",
-        { className: "flex items-center gap-2.5" },
-        e("span", { className: "px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" }, "FII ALPHA DIRECTIVES"),
-        e("h2", { className: "text-sm font-bold text-white" }, "How to Use This Dashboard & Institutional Workflow")
+        e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Click any stock to read its full business & price details")
       ),
       e(
         "button",
         {
-          onClick: function () { setOpen(!open); },
-          className: "px-3 py-1 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
+          onClick: props.onOpenScreener,
+          className: "px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors"
         },
-        open ? "Minimize Guide" : "Show Playbook"
+        "See All " + (props.totalCount || 0) + " Stocks ->"
       )
     ),
-    open
-      ? e(
+    e(
+      "div",
+      { className: "divide-y divide-slate-800/80" },
+      topList.length === 0 ? e("div", { className: "py-8 text-center text-xs text-slate-400" }, "No stocks match this exact filter combination. Click Show All Sectors or Clear Filter above.") : topList.map(function (c, idx) {
+        const badges = (c.signals || new Array()).filter(function (s) { return s !== "Base Consolidation"; }).slice(0, 2);
+        return e(
           "div",
-          { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4 pt-4 border-t border-slate-800/80" },
-          steps.map(function (st) {
-            return e(
+          {
+            key: c.symbol,
+            onClick: function () { props.onSelectStock(c); },
+            className: "py-2.5 px-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 hover:bg-slate-800/50 rounded-lg cursor-pointer transition-colors"
+          },
+          e(
+            "div",
+            { className: "min-w-0 flex-1" },
+            e("div", { className: "flex items-center gap-2" },
+              e("span", { className: "text-xs font-mono text-slate-500" }, "#" + (idx + 1)),
+              e("span", { className: "font-bold text-sm text-white" }, c.symbol),
+              e("span", { className: "text-xs text-slate-400 truncate" }, c.sector)
+            ),
+            e(
               "div",
-              { key: st.num, className: "bg-slate-950/70 border border-slate-800/90 rounded-lg p-3.5" },
-              e(
-                "div",
-                { className: "flex items-center gap-2 mb-1.5" },
-                e("span", { className: "px-1.5 py-0.5 text-[10px] font-mono font-bold rounded border " + st.accent }, "STEP " + st.num),
-                e("span", { className: "text-xs font-bold text-white" }, st.title)
-              ),
-              e("p", { className: "text-xs text-slate-300 leading-relaxed" }, st.desc)
-            );
-          })
-        )
-      : null
+              { className: "flex flex-wrap gap-1 mt-1" },
+              badges.map(function (b) {
+                return e("span", { key: b, className: "px-2 py-0.5 text-[10px] rounded border " + getSignalBadgeClass(b) }, toPlainSignal(b));
+              })
+            )
+          ),
+          e(
+            "div",
+            { className: "flex items-center gap-4 text-right font-mono text-xs shrink-0" },
+            e("div", null,
+              e("div", { className: "text-slate-400 text-[10px]" }, "1M vs Nifty"),
+              e("div", { className: "font-bold " + (c.rs_alpha_pct >= 0 ? "text-emerald-400" : "text-rose-400") },
+                (c.rs_alpha_pct >= 0 ? "+" : "") + c.rs_alpha_pct.toFixed(1) + "%"
+              )
+            ),
+            e("div", null,
+              e("div", { className: "text-slate-400 text-[10px]" }, "Volume"),
+              e("div", { className: "font-bold " + (c.vol_ratio >= 1.3 ? "text-purple-300" : "text-slate-200") },
+                c.vol_ratio.toFixed(2) + "x"
+              )
+            ),
+            e("div", null,
+              e("div", { className: "text-slate-400 text-[10px]" }, "Score"),
+              e("div", { className: "font-extrabold text-emerald-300" }, c.catalyst_score + "/100")
+            )
+          )
+        );
+      })
+    )
   );
 }
-function TearsheetDrawer(props) {
-const row = props.stock;
-if (!row) return null;
-const tier = getTierMeta(row.catalyst_score);
+
+function SectorUptrendCard(props) {
+  const candidates = props.candidates || new Array();
+  const selectedSector = props.selectedSector || "ALL";
+  const map = {};
+  candidates.forEach(function (c) {
+    const s = c.sector || "Other";
+    if (!map[s]) map[s] = { sector: s, total: 0, uptrend: 0 };
+    map[s].total += 1;
+    if (c.ret_60d_pct > 0 && c.rs_alpha_pct > 0) map[s].uptrend += 1;
+  });
+
+  const list = Object.values(map)
+    .filter(function (x) { return x.sector !== "Unclassified" && x.total >= 5; })
+    .map(function (x) {
+      x.pct = Math.round((x.uptrend / Math.max(x.total, 1)) * 100);
+      return x;
+    })
+    .sort(function (a, b) { return b.pct - a.pct; });
+
+  return e(
+    "div",
+    { className: "bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between" },
+    e(
+      "div",
+      { className: "mb-3" },
+e("h3", { className: "text-base font-bold text-white flex items-center" },
+"4. Sector Uptrend Strength (% of Stocks Rising)",
+e(InfoTip, { text: HELP_TEXT.sectorBreadth })
+),
+e("p", { className: "text-xs text-slate-400 mt-0.5" }, "Higher % means broad buying across the whole sector, not just 1 stock")
+),
+e(
+"div",
+{ className: "space-y-3 my-auto" },
+list.map(function (item) {
+const isSel = selectedSector === item.sector;
 return e(
 "div",
 {
-className: "fixed inset-0 z-50 flex justify-end bg-slate-950/75 backdrop-blur-xs",
+key: item.sector,
+onClick: function () { props.onSelectSector(isSel ? "ALL" : item.sector); },
+className: "cursor-pointer p-1.5 rounded-lg transition-colors " + (isSel ? "bg-slate-800 ring-1 ring-emerald-400" : "hover:bg-slate-800/50")
+},
+e("div", { className: "flex items-center justify-between text-xs mb-1" },
+e("span", { className: "font-semibold text-white" }, item.sector),
+e("span", { className: "font-mono text-slate-300" }, item.uptrend + "/" + item.total + " rising (" + item.pct + "%)")
+),
+e("div", { className: "w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800" },
+e("div", {
+className: "h-full rounded-full " + (item.pct >= 40 ? "bg-emerald-400" : "bg-sky-400"),
+style: { width: Math.max(4, item.pct) + "%" }
+})
+)
+);
+})
+)
+);
+}
+function StockDetailDrawer(props) {
+const row = props.stock;
+if (!row) return null;
+const meta = getScoreBadge(row.catalyst_score);
+const headlines = row.filing_headlines || new Array();
+return e(
+"div",
+{
+className: "fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex justify-end",
 onClick: props.onClose
 },
 e(
 "div",
 {
-className: "w-full max-w-lg bg-slate-900 border-l border-slate-800 h-full overflow-y-auto p-6 shadow-2xl flex flex-col justify-between",
+className: "w-full max-w-xl bg-slate-900 border-l border-slate-800 h-full overflow-y-auto p-6 shadow-2xl",
 onClick: function (ev) { ev.stopPropagation(); }
 },
 e(
 "div",
-null,
-e(
-"div",
-{ className: "flex items-start justify-between border-b border-slate-800 pb-4" },
-e(
-"div",
-null,
-e(
-"div",
-{ className: "flex items-center gap-2.5" },
-e("h2", { className: "text-2xl font-bold text-white tracking-tight" }, row.symbol),
-e("span", { className: "text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700" }, "NSE")
+{ className: "flex items-start justify-between gap-4 border-b border-slate-800 pb-4" },
+e("div", null,
+e("div", { className: "flex items-center gap-2.5" },
+e("h2", { className: "text-2xl font-bold text-white" }, row.symbol),
+e("span", { className: "px-2.5 py-0.5 text-xs font-semibold rounded-full border " + meta.badgeClass }, meta.label + " (" + row.catalyst_score + "/100)")
 ),
 e("p", { className: "text-sm text-slate-400 mt-1" }, row.name + " | " + row.sector)
 ),
-e(
-"button",
-{
+e("button", {
 onClick: props.onClose,
-className: "px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
-},
-"Close [ESC]"
+className: "px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
+}, "Close")
+),
+e(
+"div",
+{ className: "grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5" },
+e("div", { className: "bg-slate-950 border border-slate-800 rounded-lg p-3" },
+e("div", { className: "text-xs text-slate-400 flex items-center" }, "Current Price", e(InfoTip, { text: HELP_TEXT.cmp })),
+e("div", { className: "text-base font-bold text-white mt-1" }, formatInr(row.price))
+),
+e("div", { className: "bg-slate-950 border border-slate-800 rounded-lg p-3" },
+e("div", { className: "text-xs text-slate-400 flex items-center" }, "1M vs Nifty 50", e(InfoTip, { text: HELP_TEXT.vsNifty })),
+e("div", { className: "text-base font-bold mt-1 " + (row.rs_alpha_pct >= 0 ? "text-emerald-400" : "text-rose-400") },
+(row.rs_alpha_pct >= 0 ? "+" : "") + Number(row.rs_alpha_pct).toFixed(2) + "%"
+)
+),
+e("div", { className: "bg-slate-950 border border-slate-800 rounded-lg p-3" },
+e("div", { className: "text-xs text-slate-400 flex items-center" }, "3M Price Gain", e(InfoTip, { text: HELP_TEXT.gain3m, pos: "left" })),
+e("div", { className: "text-base font-bold mt-1 " + (row.ret_60d_pct >= 0 ? "text-sky-400" : "text-rose-400") },
+(row.ret_60d_pct >= 0 ? "+" : "") + Number(row.ret_60d_pct).toFixed(2) + "%"
+)
+),
+e("div", { className: "bg-slate-950 border border-slate-800 rounded-lg p-3" },
+e("div", { className: "text-xs text-slate-400 flex items-center" }, "Buying Volume", e(InfoTip, { text: HELP_TEXT.volume })),
+e("div", { className: "text-base font-bold text-purple-300 mt-1" }, Number(row.vol_ratio).toFixed(2) + "x normal")
+),
+e("div", { className: "bg-slate-950 border border-slate-800 rounded-lg p-3" },
+e("div", { className: "text-xs text-slate-400 flex items-center" }, "Profit Margin", e(InfoTip, { text: HELP_TEXT.margin })),
+e("div", { className: "text-base font-bold text-amber-300 mt-1" }, Number(row.opm_pct).toFixed(1) + "%")
+),
+e("div", { className: "bg-slate-950 border border-slate-800 rounded-lg p-3" },
+e("div", { className: "text-xs text-slate-400 flex items-center" }, "Setup Score", e(InfoTip, { text: HELP_TEXT.score, pos: "left" })),
+e("div", { className: "text-base font-bold text-white mt-1" }, row.catalyst_score + " / 100")
 )
 ),
 e(
 "div",
-{ className: "mt-5 flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-xl p-4" },
-e(
-"div",
-null,
-e("div", { className: "text-xs text-slate-400 flex items-center" }, "Current Market Price", e(InfoTip, { text: PARAM_TIPS.cmp })),
-e("div", { className: "text-2xl font-bold font-mono text-white mt-0.5" }, "INR " + formatInr(row.price))
-),
-e(
-"div",
-{ className: "text-right" },
-e("div", { className: "text-xs text-slate-400 mb-1 flex items-center justify-end" }, "Institutional Conviction", e(InfoTip, { text: PARAM_TIPS.conviction, pos: "left" })),
-e("span", { className: "inline-block px-3 py-1 text-xs font-semibold rounded-md border " + tier.badge }, tier.label + " (" + row.catalyst_score + ")")
-)
-),
-e(
-"div",
-{ className: "grid grid-cols-2 gap-3 mt-5" },
-e(
-"div",
-{ className: "bg-slate-950/50 border border-slate-800/80 rounded-lg p-3.5" },
-e("div", { className: "text-xs text-slate-400 flex items-center" }, "20D RS Alpha", e(InfoTip, { text: PARAM_TIPS.rsAlpha })),
-e(
-"div",
-{ className: "text-lg font-mono font-bold mt-1 " + (row.rs_alpha_pct >= 0 ? "text-emerald-400" : "text-rose-400") },
-(row.rs_alpha_pct >= 0 ? "+" : "") + row.rs_alpha_pct.toFixed(2) + "%"
-)
-),
-e(
-"div",
-{ className: "bg-slate-950/50 border border-slate-800/80 rounded-lg p-3.5" },
-e("div", { className: "text-xs text-slate-400 flex items-center" }, "60D Trend Momentum", e(InfoTip, { text: PARAM_TIPS.mom60d, pos: "left" })),
-e(
-"div",
-{ className: "text-lg font-mono font-bold mt-1 " + (row.ret_60d_pct >= 0 ? "text-sky-400" : "text-rose-400") },
-(row.ret_60d_pct >= 0 ? "+" : "") + row.ret_60d_pct.toFixed(2) + "%"
-)
-),
-e(
-"div",
-{ className: "bg-slate-950/50 border border-slate-800/80 rounded-lg p-3.5" },
-e("div", { className: "text-xs text-slate-400 flex items-center" }, "5D vs 20D Vol Surge", e(InfoTip, { text: PARAM_TIPS.volSurge })),
-e("div", { className: "text-lg font-mono font-bold text-purple-300 mt-1" }, row.vol_ratio.toFixed(2) + "x")
-),
-e(
-"div",
-{ className: "bg-slate-950/50 border border-slate-800/80 rounded-lg p-3.5" },
-e("div", { className: "text-xs text-slate-400 flex items-center" }, "Operating Margin", e(InfoTip, { text: PARAM_TIPS.opm, pos: "left" })),
-e("div", { className: "text-lg font-mono font-bold text-emerald-300 mt-1" }, row.opm_pct.toFixed(1) + "%")
-)
-),
-e(
-"div",
-{ className: "mt-6" },
-e("h3", { className: "text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3" }, "Detected Institutional Catalyst Signals"),
+{ className: "mt-5" },
+e("h3", { className: "text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" }, "Why This Stock Is Flagged"),
 e(
 "div",
 { className: "flex flex-wrap gap-2" },
-row.signals.map(function (sig) {
-return e(
-"span",
-{ key: sig, className: "px-3 py-1.5 text-xs font-medium rounded-md border " + getTriggerBadgeClass(sig) },
-sig
-);
+(row.signals || new Array()).map(function (sig) {
+return e("span", { key: sig, className: "px-3 py-1 text-xs font-medium rounded-lg border " + getSignalBadgeClass(sig) }, toPlainSignal(sig));
 })
 )
 ),
-(row.filing_headlines && row.filing_headlines.length > 0)
-          ? e(
-              "div",
-              { className: "mt-6 bg-amber-950/25 border border-amber-500/40 rounded-xl p-4" },
-              e("h3", { className: "text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2" }, "Matched NSE Corporate Filing Headlines"),
-              e(
-                "ul",
-                { className: "space-y-2 text-xs text-slate-200" },
-                row.filing_headlines.map(function (fh, i) {
-                  return e("li", { key: i, className: "border-b border-slate-800/70 pb-1.5 last:border-b-0" },
-                    e("span", { className: "font-mono text-[10px] text-amber-400 mr-2" }, fh.date),
-                    fh.headline
-                  );
-                })
-              )
-            )
-          : null,
-        e(
+headlines.length > 0
+? e(
 "div",
-{ className: "mt-6 bg-slate-950/60 border border-slate-800 rounded-xl p-4" },
-e("h3", { className: "text-xs font-semibold uppercase tracking-wider text-slate-400" }, "FII Desk Execution Note"),
+{ className: "mt-5 bg-amber-950/25 border border-amber-500/40 rounded-xl p-4" },
+e("h3", { className: "text-xs font-bold uppercase tracking-wider text-amber-300 mb-2" }, "Recent NSE Company Announcements"),
 e(
-"p",
-{ className: "text-xs text-slate-300 leading-relaxed mt-2" },
-"Composite score of " + row.catalyst_score + "/100 combines relative strength outperformance during benchmark drawdowns, 50-EMA trend structure, institutional volume absorption (" + row.vol_ratio.toFixed(2) + "x), and operating margin profile (" + row.opm_pct.toFixed(1) + "%). Verify latest BSE/NSE corporate announcements and quarterly earnings call transcripts before sizing."
+"ul",
+{ className: "space-y-2 text-xs text-slate-200" },
+headlines.map(function (fh, idx) {
+return e("li", { key: idx, className: "border-b border-slate-800/70 pb-1.5 last:border-b-0" },
+e("span", { className: "font-mono text-[11px] text-amber-400 mr-2" }, fh.date),
+fh.headline
+);
+})
 )
 )
-),
+: null,
 e(
 "div",
-{ className: "border-t border-slate-800 pt-4 mt-6 text-[11px] text-slate-500" },
-"Zero-Cost Institutional Research Engine | For analytical research only."
+{ className: "mt-5 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 leading-relaxed" },
+e("strong", { className: "text-white block mb-1" }, "How to Use This Setup:"),
+"Check the company's latest quarterly results and NSE order announcements to confirm earnings growth. Look for clean price consolidation near support before entering, and always use a strict stop-loss."
 )
 )
 );
 }
 function App() {
 const [payload, setPayload] = React.useState(null);
-const [activeTab, setActiveTab] = React.useState("DASHBOARD");
+const [error, setError] = React.useState(null);
+const [activeTab, setActiveTab] = React.useState("OVERVIEW");
 const [filterText, setFilterText] = React.useState("");
 const [selectedSector, setSelectedSector] = React.useState("ALL");
+const [activeSignal, setActiveSignal] = React.useState("ALL");
 const [minScore, setMinScore] = React.useState(0);
 const [sortField, setSortField] = React.useState("catalyst_score");
 const [sortAsc, setSortAsc] = React.useState(false);
 const [activeStock, setActiveStock] = React.useState(null);
-const [errorMsg, setErrorMsg] = React.useState("");
 React.useEffect(function () {
 fetch("./data.json")
 .then(function (res) {
-if (!res.ok) {
-throw new Error("Screener dataset not found. Run scripts/run_all_patterns.py first.");
-}
+if (!res.ok) throw new Error("Could not load data.json");
 return res.json();
 })
-.then(function (json) {
-setPayload(json);
-})
-.catch(function (err) {
-setErrorMsg(err.message);
-});
+.then(function (json) { setPayload(json); })
+.catch(function (err) { setError(err.message); });
 }, new Array());
-React.useEffect(function () {
-function onKey(ev) {
-if (ev.key === "Escape") setActiveStock(null);
-}
-window.addEventListener("keydown", onKey);
-return function () { window.removeEventListener("keydown", onKey); };
-}, new Array());
-if (errorMsg) {
-return e(
-"div",
-{ className: "max-w-3xl mx-auto p-6 mt-12 bg-rose-950/60 border border-rose-800 rounded-xl" },
-e("h2", { className: "text-base font-semibold text-rose-300" }, "Pipeline Dataset Unavailable"),
-e("p", { className: "text-sm text-rose-200 mt-1" }, errorMsg)
-);
+if (error) {
+return e("div", { className: "min-h-screen flex items-center justify-center p-6 text-rose-400" }, "Error: " + error);
 }
 if (!payload) {
-return e(
-"div",
-{ className: "max-w-7xl mx-auto p-12 text-center text-slate-400 text-sm font-mono" },
-"Initializing StockCatalyst Institutional Terminal..."
-);
+return e("div", { className: "min-h-screen flex items-center justify-center p-6 text-slate-400 text-sm" }, "Loading NSE market scanner...");
 }
+const study = payload.study_metrics || {};
 const allCandidates = payload.candidates || new Array();
-const study = payload.backtest_5y_study || {};
 const sectorCounts = {};
+const sectorRs = {};
+const sectorStrong = {};
 allCandidates.forEach(function (c) {
-const sec = c.sector || "Unclassified";
-sectorCounts[sec] = (sectorCounts[sec] || 0) + 1;
+const s = c.sector || "Other";
+sectorCounts[s] = (sectorCounts[s] || 0) + 1;
+sectorRs[s] = (sectorRs[s] || 0) + Number(c.rs_alpha_pct || 0);
+if (c.catalyst_score >= 75) sectorStrong[s] = (sectorStrong[s] || 0) + 1;
 });
 const sectors = new Array("ALL").concat(Object.keys(sectorCounts).sort());
-const tier1Count = allCandidates.filter(function (c) { return c.catalyst_score >= 75; }).length;
-const topRsStock = allCandidates.reduce(function (best, cur) {
-return !best || cur.rs_alpha_pct > best.rs_alpha_pct ? cur : best;
-}, null);
+let bestSectorName = "Industrials";
+let bestSectorRank = -999;
+Object.keys(sectorCounts).forEach(function (s) {
+if (sectorCounts[s] < 5) return;
+const avgRs = sectorRs[s] / sectorCounts[s];
+const strongPct = ((sectorStrong[s] || 0) / sectorCounts[s]) * 100;
+const rank = avgRs * 2 + strongPct;
+if (rank > bestSectorRank) {
+bestSectorRank = rank;
+bestSectorName = s;
+}
+});
+const strongCount = allCandidates.filter(function (c) { return c.catalyst_score >= 75; }).length;
+const filingCount = allCandidates.filter(function (c) { return (c.filing_headlines || new Array()).length > 0; }).length;
 function toggleSort(field) {
 if (sortField === field) {
 setSortAsc(!sortAsc);
@@ -757,101 +585,173 @@ setSortField(field);
 setSortAsc(false);
 }
 }
-function sortIndicator(field) {
+function sortMark(field) {
 if (sortField !== field) return "";
-return sortAsc ? " [ASC]" : " [DESC]";
+return sortAsc ? " ^" : " v";
 }
 const filtered = allCandidates
 .filter(function (item) {
 const q = filterText.trim().toLowerCase();
-const matchesText =
-!q ||
+const matchQ = !q ||
 item.symbol.toLowerCase().includes(q) ||
 item.name.toLowerCase().includes(q) ||
 item.sector.toLowerCase().includes(q) ||
 item.signals.join(" ").toLowerCase().includes(q);
-const matchesSector = selectedSector === "ALL" || item.sector === selectedSector;
-return matchesText && matchesSector && item.catalyst_score >= minScore;
+const matchSec = selectedSector === "ALL" || item.sector === selectedSector;
+const matchSig = activeSignal === "ALL" || (item.signals || new Array()).indexOf(activeSignal) >= 0;
+return matchQ && matchSec && matchSig && item.catalyst_score >= minScore;
 })
 .sort(function (a, b) {
 const vA = a[sortField];
 const vB = b[sortField];
-if (typeof vA === "string") {
-return sortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
-}
+if (typeof vA === "string") return sortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
 return sortAsc ? vA - vB : vB - vA;
 });
-const screenerSection = e(
-"section",
+const kpiCards = new Array(
+{
+title: "Best Sector Right Now",
+value: bestSectorName,
+sub: (sectorStrong[bestSectorName] || 0) + " of " + (sectorCounts[bestSectorName] || 0) + " stocks breaking out",
+color: "text-emerald-400",
+tip: HELP_TEXT.bestSector,
+onClick: function () { setSelectedSector(bestSectorName); setActiveTab("SCREENER"); }
+},
+{
+title: "Early Breakouts Today",
+value: strongCount + " / " + allCandidates.length,
+sub: "Score 75+ (Strong Volume + Momentum)",
+color: "text-sky-400",
+tip: HELP_TEXT.earlyBreakouts,
+onClick: function () { setMinScore(75); setActiveTab("SCREENER"); }
+},
+{
+title: "Stocks With New Orders / Filings",
+value: String(filingCount),
+sub: "Live NSE Order, USFDA & Plant News",
+color: "text-amber-300",
+tip: HELP_TEXT.liveFilings,
+onClick: function () { setFilterText("Filing:"); setActiveTab("SCREENER"); }
+},
+{
+title: "5-Year Backtest Win Rate",
+value: (study.win_rate || 0) + "%",
+sub: (study.total_trades || 0) + " trades | Avg 6M gain: +" + (study.avg_return_60d || 0) + "%",
+color: "text-emerald-300",
+tip: HELP_TEXT.backtestWin,
+onClick: null
+}
+);
+const overviewTab = e(
+"div",
+{ className: "mt-6 space-y-6" },
+(selectedSector !== "ALL" || activeSignal !== "ALL" || minScore > 0)
+? e(
+"div",
+{ className: "flex flex-wrap items-center justify-between gap-3 bg-sky-950/50 border border-sky-500/40 rounded-xl px-4 py-2.5 text-xs" },
+e("div", { className: "flex flex-wrap items-center gap-2" },
+e("span", { className: "font-bold text-sky-300" }, "Active Filter:"),
+selectedSector !== "ALL" ? e("span", { className: "px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-white" }, "Sector: " + selectedSector) : null,
+activeSignal !== "ALL" ? e("span", { className: "px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-300" }, "Trigger: " + toPlainSignal(activeSignal)) : null,
+e("span", { className: "text-slate-300" }, "(" + filtered.length + " matching stocks)")
+),
+e("div", { className: "flex items-center gap-2" },
+e("button", {
+onClick: function () { setActiveTab("SCREENER"); },
+className: "px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold"
+}, "View Stocks in Table ->"),
+e("button", {
+onClick: function () { setSelectedSector("ALL"); setActiveSignal("ALL"); setMinScore(0); },
+className: "px-3 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-700"
+}, "Clear")
+)
+)
+: null,
+e(
+"div",
+{ className: "grid grid-cols-1 lg:grid-cols-2 gap-6" },
+e(SectorHeatmapGrid, {
+candidates: allCandidates,
+selectedSector: selectedSector,
+onSelectSector: function (s) { setSelectedSector(s); }
+}),
+e(CatalystDriversCard, {
+candidates: filtered,
+activeSignal: activeSignal,
+onSelectSignal: function (sig) { setActiveSignal(sig); }
+})
+),
+e(
+"div",
+{ className: "grid grid-cols-1 lg:grid-cols-2 gap-6" },
+e(TopBreakoutListCard, {
+candidates: filtered,
+totalCount: filtered.length,
+onSelectStock: function (st) { setActiveStock(st); },
+onOpenScreener: function () { setActiveTab("SCREENER"); }
+}),
+e(SectorUptrendCard, {
+candidates: allCandidates,
+selectedSector: selectedSector,
+onSelectSector: function (s) { setSelectedSector(s); }
+})
+)
+);
+const screenerTab = e(
+"div",
 { className: "mt-6" },
 e(
 "div",
-{ className: "bg-slate-900/70 border border-slate-800/90 rounded-xl p-4" },
-e(
-"div",
-{ className: "flex flex-col lg:flex-row gap-3 justify-between" },
+{ className: "bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between" },
 e("input", {
 type: "text",
-placeholder: "Search NSE ticker, company name, sector, or catalyst trigger...",
+placeholder: "Search stock symbol, company, sector, or 'Filing:'...",
 value: filterText,
 onChange: function (ev) { setFilterText(ev.target.value); },
-className: "flex-1 bg-slate-950 border border-slate-700/90 rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+className: "flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
 }),
 e(
 "div",
-{ className: "flex flex-wrap gap-3" },
+{ className: "flex flex-wrap gap-2.5" },
+e(
+"select",
+{
+value: selectedSector,
+onChange: function (ev) { setSelectedSector(ev.target.value); },
+className: "bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+},
+sectors.map(function (sec) {
+const cnt = sec === "ALL" ? allCandidates.length : sectorCounts[sec];
+return e("option", { key: sec, value: sec }, sec === "ALL" ? "All Sectors (" + cnt + ")" : sec + " (" + cnt + ")");
+})
+),
 e(
 "select",
 {
 value: minScore,
 onChange: function (ev) { setMinScore(Number(ev.target.value)); },
-className: "bg-slate-950 border border-slate-700/90 rounded-lg px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500"
+className: "bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
 },
-e("option", { value: 0 }, "All Conviction Tiers (" + allCandidates.length + ")"),
-e("option", { value: 45 }, "Tier 1 & 2: Inflection+ (45+)"),
-e("option", { value: 75 }, "Tier 1: Institutional Breakouts (75+)")
+e("option", { value: 0 }, "All Stocks (" + allCandidates.length + ")"),
+e("option", { value: 45 }, "Watchlist & Strong (45+)"),
+e("option", { value: 75 }, "Strong Early Breakouts (75+)")
 ),
-e(
-"button",
-{
-onClick: function () { setFilterText(""); setSelectedSector("ALL"); setMinScore(0); },
-className: "px-3.5 py-2.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
-},
-"Reset Filters"
-)
-)
-),
-e(
-"div",
-{ className: "flex items-center gap-2 overflow-x-auto pt-3 mt-3 border-t border-slate-800/70 pb-1" },
-sectors.map(function (sec) {
-const active = selectedSector === sec;
-const count = sec === "ALL" ? allCandidates.length : sectorCounts[sec];
-return e(
-"button",
-{
-key: sec,
-onClick: function () { setSelectedSector(sec); },
-className:
-"whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border transition-colors " +
-(active
-? "bg-sky-500/20 text-sky-300 border-sky-500/50"
-: "bg-slate-950/70 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700")
-},
-sec + " (" + count + ")"
-);
-})
+e("button", {
+onClick: function () { setFilterText(""); setSelectedSector("ALL"); setActiveSignal("ALL"); setMinScore(0); },
+className: "px-3 py-2 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+}, "Reset"),
+e("button", {
+onClick: function () { exportWatchlistCsv(filtered, "filtered"); },
+className: "px-3 py-2 text-xs font-semibold rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40"
+}, "Download CSV (" + filtered.length + ")"),
+e("button", {
+onClick: function () { exportWatchlistCsv(allCandidates.filter(function (c) { return c.catalyst_score >= 75; }), "top_breakouts"); },
+className: "px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40"
+}, "Download Top Breakouts (" + strongCount + ")")
 )
 ),
 e(
 "div",
-{ className: "mt-4 bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden shadow-xl" },
-e(
-"div",
-{ className: "px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400" },
-e("span", null, "Showing " + filtered.length + " screened equities (Hover [?] for parameter definitions | Click row for Tearsheet)"),
-e("span", { className: "font-mono text-slate-500" }, "Click column headers to sort")
-),
+{ className: "mt-4 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden" },
 e(
 "div",
 { className: "overflow-x-auto" },
@@ -860,136 +760,58 @@ e(
 { className: "w-full text-left border-collapse text-sm" },
 e(
 "thead",
-{ className: "bg-slate-950/90 text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-800" },
+{ className: "bg-slate-950 text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-800" },
 e(
 "tr",
 null,
-e("th", { className: "py-3.5 px-4 cursor-pointer hover:text-white", onClick: function () { toggleSort("symbol"); } }, "Symbol / Company" + sortIndicator("symbol")),
-e("th", { className: "py-3.5 px-3 cursor-pointer hover:text-white", onClick: function () { toggleSort("sector"); } }, "Sector" + sortIndicator("sector")),
-e("th", { className: "py-3.5 px-3 text-right cursor-pointer hover:text-white whitespace-nowrap", onClick: function () { toggleSort("price"); } },
-"CMP (INR)" + sortIndicator("price"),
-e(InfoTip, { text: PARAM_TIPS.cmp })
-),
-e("th", { className: "py-3.5 px-3 text-right cursor-pointer hover:text-white whitespace-nowrap", onClick: function () { toggleSort("rs_alpha_pct"); } },
-"20D RS Alpha" + sortIndicator("rs_alpha_pct"),
-e(InfoTip, { text: PARAM_TIPS.rsAlpha })
-),
-e("th", { className: "py-3.5 px-3 text-right cursor-pointer hover:text-white whitespace-nowrap", onClick: function () { toggleSort("ret_60d_pct"); } },
-"60D Mom" + sortIndicator("ret_60d_pct"),
-e(InfoTip, { text: PARAM_TIPS.mom60d })
-),
-e("th", { className: "py-3.5 px-3 text-right cursor-pointer hover:text-white whitespace-nowrap", onClick: function () { toggleSort("vol_ratio"); } },
-"Vol Surge" + sortIndicator("vol_ratio"),
-e(InfoTip, { text: PARAM_TIPS.volSurge })
-),
-e("th", { className: "py-3.5 px-3 text-right cursor-pointer hover:text-white whitespace-nowrap", onClick: function () { toggleSort("opm_pct"); } },
-"OPM %" + sortIndicator("opm_pct"),
-e(InfoTip, { text: PARAM_TIPS.opm })
-),
-e("th", { className: "py-3.5 px-3 cursor-pointer hover:text-white whitespace-nowrap", onClick: function () { toggleSort("catalyst_score"); } },
-"Conviction" + sortIndicator("catalyst_score"),
-e(InfoTip, { text: PARAM_TIPS.conviction })
-),
-e("th", { className: "py-3.5 px-4" }, "Active Catalyst Signals")
+e("th", { className: "py-3 px-4 cursor-pointer hover:text-white", onClick: function () { toggleSort("symbol"); } }, "Stock / Company" + sortMark("symbol")),
+e("th", { className: "py-3 px-3 cursor-pointer hover:text-white", onClick: function () { toggleSort("sector"); } }, "Sector" + sortMark("sector")),
+e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("price"); } }, "Price" + sortMark("price"), e(InfoTip, { text: HELP_TEXT.cmp })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("rs_alpha_pct"); } }, "1M vs Nifty" + sortMark("rs_alpha_pct"), e(InfoTip, { text: HELP_TEXT.vsNifty })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("ret_60d_pct"); } }, "3M Gain" + sortMark("ret_60d_pct"), e(InfoTip, { text: HELP_TEXT.gain3m })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("vol_ratio"); } }, "Volume" + sortMark("vol_ratio"), e(InfoTip, { text: HELP_TEXT.volume })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("opm_pct"); } }, "Margin %" + sortMark("opm_pct"), e(InfoTip, { text: HELP_TEXT.margin })),
+e("th", { className: "py-3 px-3 text-center cursor-pointer hover:text-white", onClick: function () { toggleSort("catalyst_score"); } }, "Score" + sortMark("catalyst_score"), e(InfoTip, { text: HELP_TEXT.score })),
+e("th", { className: "py-3 px-4" }, "Why It Is Moving")
 )
 ),
 e(
 "tbody",
 { className: "divide-y divide-slate-800/70" },
 filtered.map(function (row) {
-const tier = getTierMeta(row.catalyst_score);
+const meta = getScoreBadge(row.catalyst_score);
 return e(
 "tr",
 {
 key: row.symbol,
 onClick: function () { setActiveStock(row); },
-className: "hover:bg-slate-800/50 cursor-pointer transition-colors group"
+className: "hover:bg-slate-800/60 cursor-pointer transition-colors"
 },
-e(
-"td",
-{ className: "py-3.5 px-4 whitespace-nowrap" },
-e("div", { className: "font-bold text-white group-hover:text-sky-300 transition-colors" }, row.symbol),
+e("td", { className: "py-3 px-4" },
+e("div", { className: "font-bold text-white" }, row.symbol),
 e("div", { className: "text-xs text-slate-400 truncate max-w-[180px]" }, row.name)
 ),
-e(
-"td",
-{ className: "py-3.5 px-3 whitespace-nowrap" },
-e("span", { className: "text-xs px-2.5 py-1 rounded-md bg-slate-800/80 text-slate-300 border border-slate-700/80" }, row.sector)
+e("td", { className: "py-3 px-3 text-xs text-slate-300" }, row.sector),
+e("td", { className: "py-3 px-3 text-right font-mono text-xs text-slate-200" }, formatInr(row.price)),
+e("td", { className: "py-3 px-3 text-right font-mono text-xs font-semibold " + (row.rs_alpha_pct >= 0 ? "text-emerald-400" : "text-rose-400") },
+(row.rs_alpha_pct >= 0 ? "+" : "") + Number(row.rs_alpha_pct).toFixed(2) + "%"
 ),
-e("td", { className: "py-3.5 px-3 text-right font-mono text-slate-100 whitespace-nowrap" }, formatInr(row.price)),
-e(
-"td",
-{
-className:
-"py-3.5 px-3 text-right font-mono font-semibold whitespace-nowrap " +
-(row.rs_alpha_pct >= 0 ? "text-emerald-400" : "text-rose-400")
-},
-(row.rs_alpha_pct >= 0 ? "+" : "") + row.rs_alpha_pct.toFixed(2) + "%"
+e("td", { className: "py-3 px-3 text-right font-mono text-xs " + (row.ret_60d_pct >= 0 ? "text-sky-400" : "text-rose-400") },
+(row.ret_60d_pct >= 0 ? "+" : "") + Number(row.ret_60d_pct).toFixed(2) + "%"
 ),
-e(
-"td",
-{
-className:
-"py-3.5 px-3 text-right font-mono whitespace-nowrap " +
-(row.ret_60d_pct >= 0 ? "text-sky-400" : "text-rose-400")
-},
-(row.ret_60d_pct >= 0 ? "+" : "") + row.ret_60d_pct.toFixed(2) + "%"
+e("td", { className: "py-3 px-3 text-right font-mono text-xs " + (row.vol_ratio >= 1.3 ? "text-purple-300 font-semibold" : "text-slate-300") },
+Number(row.vol_ratio).toFixed(2) + "x"
 ),
-e(
-"td",
-{
-className:
-"py-3.5 px-3 text-right font-mono whitespace-nowrap " +
-(row.vol_ratio >= 1.3 ? "text-purple-300 font-semibold" : "text-slate-400")
-},
-row.vol_ratio.toFixed(2) + "x"
-),
-e(
-"td",
-{
-className:
-"py-3.5 px-3 text-right font-mono whitespace-nowrap " +
-(row.opm_pct >= 15 ? "text-emerald-300" : "text-slate-300")
-},
-row.opm_pct.toFixed(1) + "%"
-),
-e(
-"td",
-{ className: "py-3.5 px-3 whitespace-nowrap" },
-e(
-"div",
-{ className: "flex items-center gap-2.5" },
-e(
-"div",
-{ className: "w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden" },
-e("div", {
-className: "h-full rounded-full " + tier.bar,
-style: { width: row.catalyst_score + "%" }
-})
-),
-e("span", { className: "font-mono text-xs font-bold text-white" }, row.catalyst_score)
-),
-e(
-"div",
-{ className: "mt-1" },
-e("span", { className: "inline-block px-2 py-0.5 text-[10px] font-medium rounded border whitespace-nowrap " + tier.badge }, tier.label)
+e("td", { className: "py-3 px-3 text-right font-mono text-xs text-slate-300" }, Number(row.opm_pct).toFixed(1) + "%"),
+e("td", { className: "py-3 px-3 text-center" },
+e("span", { className: "inline-block px-2.5 py-0.5 text-xs font-semibold rounded-full border " + meta.badgeClass },
+row.catalyst_score + " (" + meta.label + ")"
 )
 ),
-e(
-"td",
-{ className: "py-3.5 px-4" },
-e(
-"div",
-{ className: "flex flex-wrap gap-1.5 max-w-[340px]" },
-row.signals.map(function (sig) {
-return e(
-"span",
-{
-key: sig,
-className: "px-2 py-0.5 text-[11px] font-medium rounded border whitespace-nowrap " + getTriggerBadgeClass(sig)
-},
-sig
-);
+e("td", { className: "py-3 px-4" },
+e("div", { className: "flex flex-wrap gap-1.5" },
+(row.signals || new Array()).map(function (sig) {
+return e("span", { key: sig, className: "px-2 py-0.5 text-[11px] rounded border " + getSignalBadgeClass(sig) }, toPlainSignal(sig));
 })
 )
 )
@@ -998,38 +820,6 @@ sig
 )
 )
 )
-)
-);
-const dashboardSection = e(
-"section",
-{ className: "mt-6 space-y-6" },
-e(
-"div",
-{ className: "grid grid-cols-1 lg:grid-cols-2 gap-6" },
-e(SectorParticipationChart, {
-candidates: allCandidates,
-selectedSector: selectedSector,
-onSelectSector: function (sec) { setSelectedSector(sec); }
-}),
-e(ConvictionDonutChart, {
-candidates: allCandidates,
-onSelectMinScore: function (score) {
-setMinScore(score);
-setActiveTab("SCREENER");
-}
-})
-),
-e(
-"div",
-{ className: "grid grid-cols-1 lg:grid-cols-2 gap-6" },
-e(AlphaVolumeScatterChart, {
-candidates: filtered,
-onSelectStock: function (st) { setActiveStock(st); }
-}),
-e(TopLeadersTrendChart, {
-candidates: filtered,
-onSelectStock: function (st) { setActiveStock(st); }
-})
 )
 );
 return e(
@@ -1037,43 +827,28 @@ return e(
 { className: "min-h-screen bg-slate-950 text-slate-100 pb-16" },
 e(
 "nav",
-{ className: "sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/90" },
+{ className: "sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-slate-800" },
 e(
 "div",
 { className: "max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4" },
-e(
-"div",
-{ className: "flex items-center gap-3" },
-e("div", { className: "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" }),
+e("div", { className: "flex items-center gap-3" },
+e("div", { className: "w-2.5 h-2.5 rounded-full bg-emerald-400" }),
 e("span", { className: "text-lg font-bold tracking-tight text-white" }, "STOCKCATALYST"),
-e("span", { className: "hidden md:inline-block text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30" }, "FII ALPHA DESK v1.8.0")
+e("span", { className: "hidden sm:inline-block text-xs text-slate-400" }, "Early Sector & Breakout Scanner")
 ),
 e(
 "div",
 { className: "flex items-center gap-1.5 bg-slate-900 border border-slate-800 p-1 rounded-lg" },
-e(
-"button",
-{
-onClick: function () { setActiveTab("DASHBOARD"); },
-className: "px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors " +
-(activeTab === "DASHBOARD" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white")
-},
-"Executive Dashboard"
-),
-e(
-"button",
-{
+e("button", {
+onClick: function () { setActiveTab("OVERVIEW"); },
+className: "px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors " +
+(activeTab === "OVERVIEW" ? "bg-emerald-500 text-slate-950" : "text-slate-300 hover:text-white")
+}, "Sector & Market Overview"),
+e("button", {
 onClick: function () { setActiveTab("SCREENER"); },
-className: "px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors " +
+className: "px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors " +
 (activeTab === "SCREENER" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white")
-},
-"Alpha Screener (" + filtered.length + ")"
-)
-),
-e(
-"div",
-{ className: "hidden lg:flex items-center gap-3 text-xs text-slate-400 font-mono" },
-e("span", null, "SYNC: " + payload.generated_at_utc)
+}, "All Stocks Table (" + allCandidates.length + ")")
 )
 )
 ),
@@ -1082,65 +857,35 @@ e(
 { className: "max-w-[1440px] mx-auto px-4 sm:px-6 pt-6" },
 e(
 "div",
-{ className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" },
-e(KpiCard, {
-title: "5Y Verified Signals",
-value: String(study.total_trades || 0),
-sub: "746 Nifty Index Equities",
-tip: PARAM_TIPS.signals5y
-}),
-e(KpiCard, {
-title: "5Y Historical Win Rate",
-value: (study.win_rate || 0) + "%",
-sub: "Avg 120D: +" + (study.avg_return_60d || 0) + "%",
-accent: "text-emerald-400",
-tip: PARAM_TIPS.winRate5y
-}),
-e(KpiCard, {
-title: "Tier-1 Breakouts",
-value: tier1Count + " / " + allCandidates.length,
-sub: "Conviction Score >= 75",
-accent: "text-sky-400",
-tip: PARAM_TIPS.tier1Count
-}),
-e(KpiCard, {
-title: "20D RS Alpha Leader",
-value: topRsStock ? topRsStock.symbol : "-",
-sub: topRsStock ? ("+" + topRsStock.rs_alpha_pct.toFixed(2) + "% vs Nifty") : "",
-accent: "text-amber-300",
-tip: PARAM_TIPS.rsLeader
-})
+{ className: "flex flex-col md:flex-row md:items-end md:justify-between gap-2 pb-5 border-b border-slate-800" },
+e("div", null,
+e("h1", { className: "text-xl sm:text-2xl font-bold text-white" }, "Spot Leading Sectors & Early Breakouts Before the Crowd"),
+e("p", { className: "text-xs sm:text-sm text-slate-400 mt-1" },
+"Scans " + allCandidates.length + " liquid NSE stocks daily for sector strength, unusual buying volume, profit margin growth, and new NSE company filings."
+)
 ),
-activeTab === "DASHBOARD"
-? e(
-"div",
-null,
-e(AlphaPlaybookGuide), dashboardSection,
-e(
-"div",
-{ className: "mt-6 flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-xl p-4" },
-e(
-"div",
-null,
-e("div", { className: "text-sm font-bold text-white" }, "Full Institutional Alpha Screener Table"),
-e("div", { className: "text-xs text-slate-400 mt-0.5" }, "Filter by sector, conviction tier, or sort across all " + filtered.length + " screened NSE equities.")
+e("div", { className: "text-xs font-mono text-slate-400" }, "Updated: " + (payload.generated_at || "Latest"))
 ),
 e(
-"button",
+"section",
+{ className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5" },
+kpiCards.map(function (card) {
+return e(
+"div",
 {
-onClick: function () { setActiveTab("SCREENER"); },
-className: "px-4 py-2 text-xs font-semibold rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors"
+key: card.title,
+onClick: card.onClick || undefined,
+className: "bg-slate-900 border border-slate-800 rounded-xl p-4 " + (card.onClick ? "cursor-pointer hover:border-slate-600 transition-colors" : "")
 },
-"Open Alpha Screener (" + filtered.length + ") ->"
-)
-)
-)
-: screenerSection
-),
-e(TearsheetDrawer, {
-stock: activeStock,
-onClose: function () { setActiveStock(null); }
+e("div", { className: "text-xs font-semibold text-slate-400 flex items-center" }, card.title, e(InfoTip, { text: card.tip })),
+e("div", { className: "text-2xl font-extrabold mt-1.5 " + card.color }, card.value),
+e("div", { className: "text-xs text-slate-400 mt-1" }, card.sub)
+);
 })
+),
+activeTab === "OVERVIEW" ? overviewTab : screenerTab
+),
+e(StockDetailDrawer, { stock: activeStock, onClose: function () { setActiveStock(null); } })
 );
 }
 const root = ReactDOM.createRoot(document.getElementById("root"));

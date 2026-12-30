@@ -76,3 +76,24 @@ n## [v1.3.1] - 2026-12-29n- Replaced v1.2.0 scatter and top-10 bar visuals with 
 
 ## [v1.8.0] - 2026-12-29
 - Locked verified 5Y Regime RS Leader backtest across all 746 Nifty index equities (1,790 trades, 64.41% win rate, +18.02% avg 120D forward return) and updated KPI tooltips to match.
+
+## [v1.9.0] - 2026-12-30
+- Added one-click 'Export Filtered CSV' and 'Export Tier-1 Watchlist' download actions on the Alpha Screener page (includes NSE:SYMBOL format, metrics, catalyst tags, and matched filing headlines).
+
+## [v1.9.1] - 2026-12-30
+- Replaced the horizontal sector pill scrollbar on the Alpha Screener toolbar with a compact Sector Dropdown Box alongside Conviction Tiers and CSV Export actions.
+
+## [v2.1.0] - 2026-12-30
+- Upgraded Executive Dashboard to PowerBI Alpha Studio with 6 live cross-filtering SVG/grid visuals: Sector Rotation Treemap, Catalyst Signal Funnel, Sector Alpha Bars, Conviction Donut, Early Breakout Scatter Radar, and Top 10 Trend Leaders.
+
+## [v2.1.0] - 2026-12-30
+- Upgraded Executive Dashboard to PowerBI Alpha Studio with 6 live cross-filtering SVG/grid visuals: Sector Rotation Treemap, Catalyst Signal Funnel, Sector Alpha Bars, Conviction Donut, Early Breakout Scatter Radar, and Top 10 Trend Leaders.
+
+## [v2.1.0] - 2026-12-30
+- Upgraded Executive Dashboard to PowerBI Alpha Studio with 6 interactive cross-filtering visuals: Sector Rotation Treemap, Catalyst Signal Funnel, Sector Alpha Bars, Conviction Donut, Early Breakout Scatter Radar, and Top 10 Trend Leaders.
+
+## [v2.1.0] - 2026-12-30
+- Upgraded Executive Dashboard to PowerBI Alpha Studio with 6 interactive cross-filtering visuals: Sector Rotation Treemap, Catalyst Signal Funnel, Sector Participation Bars, Conviction Donut, Early Breakout Scatter Radar, and Top 10 Trend Leaders.
+n## [v3.0.0] - 2026-12-30n- Rebuilt UI in plain, everyday Indian stock market English (removed all 'PowerBI' and Wall Street jargon).\n- Replaced confusing scatter/donut charts with 4 clear cards: Sector Heatmap Grid, What Is Moving Stocks Today bars, Top 10 Early Breakout Stocks list, and Sector Uptrend Strength bars.\n
+## [v3.0.1] - 2026-12-30
+- Filtered out 'Unclassified' placeholder tiles from Sector Heatmap and Sector Uptrend Strength cards, ranked sectors by strong breakout count + 1M alpha, and added clean empty-state messaging.
