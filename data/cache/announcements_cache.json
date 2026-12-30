@@ -1,6 +1,260 @@
 {
-  "updated_at": "2026-12-29 20:05:19",
+  "updated_at": "2026-12-30 15:18:06",
   "catalysts": {
+    "ASIANPAINT": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "30-Dec-2026 16:00:24",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "29-Dec-2026 13:41:11",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "25-Dec-2026 15:22:13",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "PIDILITIND": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "30-Dec-2026 15:40:53",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "10-Dec-2026 12:14:25",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "ABLBL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "30-Dec-2026 15:05:27",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "29-Dec-2026 16:50:47",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "25-Dec-2026 17:50:00",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "INDIGO": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "30-Dec-2026 14:24:31",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "29-Dec-2026 16:57:03",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "28-Dec-2026 16:59:13",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "CEIGALL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "30-Dec-2026 13:14:56",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "21-Dec-2026 15:46:26",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "20-Dec-2026 18:23:10",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "SURYAROSNI": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "30-Dec-2026 13:01:46",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "ULTRACEMCO": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "30-Dec-2026 10:59:02",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "24-Dec-2026 14:42:21",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "09-Dec-2026 17:18:38",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "SCHAEFFLER": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 23:32:49",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "19-Dec-2026 20:43:51",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "18-Dec-2026 20:27:23",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "MINDACORP": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 22:42:53",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "23-Dec-2026 18:58:27",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "UNOMINDA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 22:26:56",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "28-Dec-2026 21:54:27",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "ICICILIFE": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: USFDA/Regulatory Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 19:55:20",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "16-Dec-2026 16:50:56",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        }
+      ]
+    },
+    "JIOFIN": {
+      "tags": [
+        "Filing: USFDA/Regulatory Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 19:17:03",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        }
+      ]
+    },
+    "BHARTIARTL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 19:01:05",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "29-Dec-2026 18:59:23",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "29-Dec-2026 18:58:22",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "CDSL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 18:22:36",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "LATENTVIEW": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 18:04:48",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
     "NAVINFLUOR": {
       "tags": [
         "Filing: Order/Contract Win"
@@ -13,6 +267,514 @@
         }
       ]
     },
+    "MUTHOOTFIN": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 18:01:00",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "SUDARSCHEM": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 17:41:09",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "29-Dec-2026 15:09:40",
+          "headline": "Public Announcement - Buyback of Shares"
+        },
+        {
+          "date": "24-Dec-2026 11:13:08",
+          "headline": "Buyback"
+        }
+      ]
+    },
+    "ASHOKA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 16:47:01",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "20-Nov-2026 18:39:37",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "20-Nov-2026 17:48:23",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "DRREDDY": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 16:22:34",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "28-Dec-2026 18:14:22",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "24-Dec-2026 18:41:06",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "UTLSOLAR": {
+      "tags": [
+        "Filing: Capex/Plant Live",
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 15:56:33",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "23-Dec-2026 17:36:50",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "20-Nov-2026 17:09:03",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "SOLARINDS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 14:41:31",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "EIHOTEL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 13:32:34",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "26-Dec-2026 18:12:15",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "ICICIGI": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 12:19:25",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "16-Dec-2026 11:22:06",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "02-Dec-2026 15:17:08",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "CGPOWER": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 10:02:33",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "VMART": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "29-Dec-2026 09:50:12",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "23-Dec-2026 15:50:57",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "RRKABEL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "28-Dec-2026 23:05:02",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "DMART": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "28-Dec-2026 18:17:57",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "SHAREINDIA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "28-Dec-2026 17:55:33",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "11-Dec-2026 14:55:58",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "10-Dec-2026 15:19:15",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "ZAGGLE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "28-Dec-2026 15:48:46",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "24-Dec-2026 11:17:22",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "21-Dec-2026 15:32:48",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "IDEA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "28-Dec-2026 13:23:18",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "24-Dec-2026 19:19:59",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "23-Dec-2026 12:00:01",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "PGEL": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "26-Dec-2026 16:37:41",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "OLECTRA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "26-Dec-2026 16:28:24",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "WHIRLPOOL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "26-Dec-2026 12:11:18",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "PIIND": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "26-Dec-2026 09:34:27",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "NEWGEN": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 22:19:59",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "20-Nov-2026 12:59:05",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "17-Nov-2026 12:53:26",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "NETWORK18": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 21:50:44",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "01-Dec-2026 13:12:07",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "RAILTEL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 18:35:06",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "24-Dec-2026 16:06:11",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "23-Dec-2026 15:01:37",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "WEWORK": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 17:29:59",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "ANANTRAJ": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 15:27:10",
+          "headline": "Scheme of Arrangement"
+        },
+        {
+          "date": "23-Dec-2026 19:44:26",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "WAAREERTL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 14:51:06",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "24-Dec-2026 18:28:55",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "26-Nov-2026 19:03:48",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "KANSAINER": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 14:40:17",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "07-Dec-2026 17:11:23",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "24-Nov-2026 15:04:16",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "VISL": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 14:21:39",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "22-Dec-2026 12:12:03",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "11-Dec-2026 19:14:13",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "DEEPAKFERT": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 14:19:15",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "24-Dec-2026 18:35:47",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "ACUTAAS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 14:08:12",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "VMM": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "25-Dec-2026 12:40:32",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "GLAXO": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 21:39:32",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "23-Dec-2026 21:44:51",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "15-Dec-2026 19:19:44",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
     "STLTECH": {
       "tags": [
         "Filing: Order/Contract Win"
@@ -21,6 +783,433 @@
       "headlines": [
         {
           "date": "24-Dec-2026 19:03:50",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "JKTYRE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 18:56:42",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "VIPIND": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 18:40:04",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "03-Dec-2026 20:31:19",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "BRITANNIA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 18:37:19",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "VAML": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 17:48:33",
+          "headline": "Public Announcement - Buyback of Shares"
+        },
+        {
+          "date": "22-Dec-2026 16:22:10",
+          "headline": "Buyback"
+        }
+      ]
+    },
+    "AARTIIND": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 17:21:49",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "JUSTDIAL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 16:50:15",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "JUBLFOOD": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 15:24:09",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "ZFCVINDIA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 14:48:17",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "10-Dec-2026 15:54:02",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "08-Dec-2026 18:59:30",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "SKIPPER": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 13:35:56",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "21-Dec-2026 09:30:34",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "03-Dec-2026 10:44:38",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "TATASTEEL": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "24-Dec-2026 11:19:02",
+          "headline": "Scheme of Arrangement"
+        },
+        {
+          "date": "24-Dec-2026 11:16:13",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "17-Dec-2026 19:58:44",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "LEMONTREE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 23:19:52",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "21-Dec-2026 22:59:54",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "TMB": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 19:54:31",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "AIIL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 19:32:26",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "INDGN": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 19:25:48",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "NHPC": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 19:19:18",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "PFIZER": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 19:10:34",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "TIMKEN": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 18:35:16",
+          "headline": "Postponement of commercial production/operations"
+        }
+      ]
+    },
+    "TTML": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 18:35:05",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "08-Dec-2026 22:17:41",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "CROMPTON": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: USFDA/Regulatory Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 18:14:26",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "23-Dec-2026 18:14:26",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "21-Dec-2026 08:56:09",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "BHARATFORG": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 17:36:42",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "23-Dec-2026 14:44:35",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "16-Dec-2026 18:31:19",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "WAAREEENER": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 17:06:30",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "BEL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 15:34:24",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "10-Dec-2026 15:14:45",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "CEATLTD": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 15:18:53",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "18-Nov-2026 20:58:43",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "HAPPYFORGE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 14:19:29",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "JSWCEMENT": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 13:27:40",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "09-Dec-2026 19:08:44",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "23-Nov-2026 18:21:34",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "KMEW": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 11:48:50",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "16-Dec-2026 19:55:07",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "03-Dec-2026 15:57:17",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "ONGC": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "23-Dec-2026 11:05:29",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "10-Dec-2026 18:22:24",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "28-Nov-2026 21:16:54",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "IONEXCHANG": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "22-Dec-2026 18:58:34",
           "headline": "Bagging/Receiving of orders/contracts"
         }
       ]
@@ -41,6 +1230,843 @@
         }
       ]
     },
+    "ATLANTAELE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "22-Dec-2026 13:32:42",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "16-Dec-2026 22:08:40",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "25-Nov-2026 19:30:45",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "SHRIRAMFIN": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "22-Dec-2026 11:44:12",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "17-Dec-2026 11:48:54",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "GPIL": {
+      "tags": [
+        "Filing: USFDA/Regulatory Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "22-Dec-2026 11:35:36",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        },
+        {
+          "date": "04-Dec-2026 12:17:22",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        },
+        {
+          "date": "04-Dec-2026 10:10:22",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        }
+      ]
+    },
+    "REFEX": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "22-Dec-2026 09:53:28",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "19-Dec-2026 11:37:27",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "18-Dec-2026 12:59:12",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "ENDURANCE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "21-Dec-2026 20:05:57",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "KEC": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "21-Dec-2026 18:31:01",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "17-Dec-2026 21:34:26",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "28-Nov-2026 07:11:16",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "BEML": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "21-Dec-2026 17:59:22",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "03-Dec-2026 14:50:16",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "30-Nov-2026 16:03:28",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "LT": {
+      "tags": [
+        "Filing: Demerger/Restructuring",
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "21-Dec-2026 14:39:24",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "09-Dec-2026 18:45:05",
+          "headline": "Scheme of Arrangement"
+        },
+        {
+          "date": "08-Dec-2026 09:41:35",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "PTCIL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "21-Dec-2026 09:50:11",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "10-Dec-2026 14:27:45",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "23-Nov-2026 13:30:57",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "AZAD": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "21-Dec-2026 08:36:59",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "PATANJALI": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "20-Dec-2026 23:55:07",
+          "headline": "Buyback"
+        },
+        {
+          "date": "18-Dec-2026 22:37:24",
+          "headline": "Buyback"
+        },
+        {
+          "date": "16-Dec-2026 21:13:37",
+          "headline": "Buyback"
+        }
+      ]
+    },
+    "AKUMS": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "19-Dec-2026 18:14:15",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "EBGNG": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "19-Dec-2026 14:17:03",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "15-Dec-2026 13:52:24",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "RCF": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "19-Dec-2026 12:31:15",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "28-Nov-2026 12:46:47",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "RITES": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "18-Dec-2026 21:45:33",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "14-Dec-2026 15:31:21",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "WIPRO": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "18-Dec-2026 19:27:22",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "AMBUJACEM": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "18-Dec-2026 18:27:00",
+          "headline": "Scheme of Arrangement"
+        },
+        {
+          "date": "17-Dec-2026 18:47:53",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "ACC": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "18-Dec-2026 18:22:12",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "DIACABS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "18-Dec-2026 16:57:52",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "02-Dec-2026 13:46:37",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "25-Nov-2026 18:36:39",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "RENUKA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "18-Dec-2026 16:27:38",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "15-Dec-2026 23:56:50",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "KPIL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "18-Dec-2026 15:03:05",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "15-Dec-2026 08:46:43",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "10-Dec-2026 16:12:42",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "EDELWEISS": {
+      "tags": [
+        "Filing: USFDA/Regulatory Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "18-Dec-2026 14:29:41",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        }
+      ]
+    },
+    "TVSSCS": {
+      "tags": [
+        "Filing: Order/Contract Win",
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "17-Dec-2026 17:59:47",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "15-Dec-2026 16:48:02",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "17-Nov-2026 17:21:40",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "VOLTAMP": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "17-Dec-2026 16:47:26",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "IOB": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "17-Dec-2026 15:39:50",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "WELCORP": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "17-Dec-2026 08:38:25",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "01-Dec-2026 18:52:15",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "26-Nov-2026 08:32:04",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "APOLLOTYRE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "16-Dec-2026 20:02:50",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "PNB": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "16-Dec-2026 19:37:10",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "18-Nov-2026 18:25:16",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "TEJASNET": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "16-Dec-2026 13:33:18",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "CHOLAFIN": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "16-Dec-2026 13:14:02",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "IKS": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "16-Dec-2026 11:20:24",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "20-Nov-2026 14:52:51",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "19-Nov-2026 23:25:16",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "ZEEL": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "15-Dec-2026 15:53:35",
+          "headline": "Post Buyback Public Announcement"
+        },
+        {
+          "date": "16-Nov-2026 17:14:20",
+          "headline": "Public Announcement - Buyback of Shares"
+        }
+      ]
+    },
+    "LTTS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "15-Dec-2026 13:31:58",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "ACMESOLAR": {
+      "tags": [
+        "Filing: Capex/Plant Live",
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "14-Dec-2026 19:32:39",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "04-Dec-2026 19:32:53",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "30-Nov-2026 22:53:04",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "HOMEFIRST": {
+      "tags": [
+        "Filing: USFDA/Regulatory Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "14-Dec-2026 18:30:54",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        }
+      ]
+    },
+    "SHAKTIPUMP": {
+      "tags": [
+        "Filing: Capex/Plant Live",
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "14-Dec-2026 18:02:46",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "02-Dec-2026 22:04:41",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "POWERICA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "14-Dec-2026 17:42:19",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "AURIONPRO": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "14-Dec-2026 15:51:29",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "09-Dec-2026 19:55:52",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "19-Nov-2026 12:55:52",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "EMIL": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "14-Dec-2026 13:56:54",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "12-Dec-2026 14:29:48",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "10-Dec-2026 19:23:29",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "GESHIP": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "14-Dec-2026 12:29:01",
+          "headline": "Post Buyback Public Announcement"
+        }
+      ]
+    },
+    "DYNAMATECH": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "14-Dec-2026 11:00:15",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "ALKEM": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "11-Dec-2026 21:25:43",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "SRF": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "11-Dec-2026 21:05:31",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "11-Dec-2026 20:41:48",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "20-Nov-2026 23:05:52",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "QUESS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "11-Dec-2026 18:29:09",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "PRIVISCL": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "11-Dec-2026 17:19:38",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "NIVABUPA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "11-Dec-2026 13:47:16",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "RAMCOCEM": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "10-Dec-2026 15:39:50",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "08-Dec-2026 12:12:03",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "01-Dec-2026 12:43:30",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "FINCABLES": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "10-Dec-2026 15:27:38",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "SOUTHBANK": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "10-Dec-2026 15:16:34",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "17-Nov-2026 14:41:24",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "COALINDIA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "09-Dec-2026 20:18:54",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "19-Nov-2026 16:37:46",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "HFCL": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "09-Dec-2026 17:44:19",
+          "headline": "Demerger"
+        }
+      ]
+    },
+    "KFINTECH": {
+      "tags": [
+        "Filing: Demerger/Restructuring",
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "09-Dec-2026 17:00:16",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "25-Nov-2026 23:00:53",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "EIEL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "09-Dec-2026 16:51:45",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "04-Dec-2026 12:36:15",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
     "ASTRAMICRO": {
       "tags": [
         "Filing: Demerger/Restructuring"
@@ -50,6 +2076,399 @@
         {
           "date": "09-Dec-2026 16:34:38",
           "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "EMCURE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "09-Dec-2026 16:32:15",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "HAL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "09-Dec-2026 15:32:45",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "JSWINFRA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "09-Dec-2026 12:41:08",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "CPPLUS": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "08-Dec-2026 16:58:31",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "UPL": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "08-Dec-2026 14:46:20",
+          "headline": "Preferential issue"
+        },
+        {
+          "date": "08-Dec-2026 14:41:16",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "DBL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "07-Dec-2026 18:44:38",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "30-Nov-2026 09:46:43",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "23-Nov-2026 09:29:19",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "MSTCLTD": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "07-Dec-2026 18:19:08",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "CHOLAHLDNG": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "05-Dec-2026 19:19:52",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "JKCEMENT": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "05-Dec-2026 16:25:34",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "SUPRIYA": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "04-Dec-2026 19:21:39",
+          "headline": "Public Announcement - Buyback of Shares"
+        }
+      ]
+    },
+    "OSWALPUMPS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "04-Dec-2026 15:55:31",
+          "headline": "Awarding of order(s)/contract(s)"
+        }
+      ]
+    },
+    "CUMMINSIND": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "04-Dec-2026 15:54:29",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "INDIGOPNTS": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "04-Dec-2026 11:47:01",
+          "headline": "Buyback"
+        }
+      ]
+    },
+    "TECHM": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "04-Dec-2026 10:25:58",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "30-Nov-2026 21:56:28",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "EPL": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "03-Dec-2026 22:41:44",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "DBREALTY": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "03-Dec-2026 19:10:42",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "27-Nov-2026 19:30:26",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "GOKEX": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "03-Dec-2026 17:11:25",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "VOLTAS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "03-Dec-2026 15:41:05",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "TATAPOWER": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "03-Dec-2026 13:59:42",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "CYIENT": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "03-Dec-2026 07:26:30",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "CESC": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "02-Dec-2026 23:14:45",
+          "headline": "Awarding of order(s)/contract(s)"
+        },
+        {
+          "date": "01-Dec-2026 19:31:07",
+          "headline": "Awarding of order(s)/contract(s)"
+        },
+        {
+          "date": "25-Nov-2026 17:11:08",
+          "headline": "Awarding of order(s)/contract(s)"
+        }
+      ]
+    },
+    "MBAPL": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "02-Dec-2026 18:31:12",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "AIAENG": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "02-Dec-2026 17:51:42",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "02-Dec-2026 17:42:44",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "NH": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "02-Dec-2026 17:10:03",
+          "headline": "Amalgamation/Merger"
+        },
+        {
+          "date": "30-Nov-2026 16:06:43",
+          "headline": "Demerger"
+        }
+      ]
+    },
+    "KIMS": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 20:44:36",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "VBL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 19:41:23",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "POONAWALLA": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 18:10:31",
+          "headline": "Preferential issue"
+        }
+      ]
+    },
+    "DALBHARAT": {
+      "tags": [
+        "Filing: Capex/Plant Live",
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 17:02:53",
+          "headline": "Commencement of commercial production/operations"
+        },
+        {
+          "date": "26-Nov-2026 16:47:37",
+          "headline": "Buyback"
+        },
+        {
+          "date": "26-Nov-2026 16:37:32",
+          "headline": "Public Announcement - Buyback of Shares"
+        }
+      ]
+    },
+    "RELIANCE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 16:23:50",
+          "headline": "Action(s) taken or orders passed"
         }
       ]
     },
@@ -69,6 +2488,162 @@
         }
       ]
     },
+    "SAILIFE": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 15:00:48",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "AEQUS": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 12:05:29",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "DABUR": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "01-Dec-2026 09:48:53",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "MASTEK": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "30-Nov-2026 23:56:33",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "NEPHROPLUS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "30-Nov-2026 23:07:04",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "DEVYANI": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 30,
+      "headlines": [
+        {
+          "date": "30-Nov-2026 23:00:36",
+          "headline": "Scheme of Arrangement"
+        },
+        {
+          "date": "27-Nov-2026 21:16:18",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "SAPPHIRE": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "30-Nov-2026 22:16:09",
+          "headline": "Scheme of Arrangement"
+        }
+      ]
+    },
+    "CMPDI": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "30-Nov-2026 18:49:57",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "25-Nov-2026 19:24:37",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "JAINREC": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "30-Nov-2026 17:37:03",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "NCC": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "30-Nov-2026 17:25:44",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "RVNL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "30-Nov-2026 14:14:22",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "23-Nov-2026 23:08:57",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "BPCL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "28-Nov-2026 13:58:15",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
     "E2E": {
       "tags": [
         "Filing: Order/Contract Win"
@@ -81,6 +2656,86 @@
         }
       ]
     },
+    "IRCON": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "28-Nov-2026 00:28:26",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "AMBER": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "27-Nov-2026 18:23:10",
+          "headline": "Amalgamation/Merger"
+        }
+      ]
+    },
+    "BALAMINES": {
+      "tags": [
+        "Filing: USFDA/Regulatory Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "27-Nov-2026 18:15:45",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        }
+      ]
+    },
+    "NESTLEIND": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "27-Nov-2026 13:37:33",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "VOGL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "27-Nov-2026 12:19:42",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "TEXRAIL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "26-Nov-2026 19:22:58",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "23-Nov-2026 17:59:15",
+          "headline": "Bagging/Receiving of orders/contracts"
+        },
+        {
+          "date": "21-Nov-2026 16:23:18",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
     "APARINDS": {
       "tags": [
         "Filing: Order/Contract Win"
@@ -89,6 +2744,254 @@
       "headlines": [
         {
           "date": "26-Nov-2026 18:39:06",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "MOTILALOFS": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "26-Nov-2026 16:35:08",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "EICHERMOT": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "26-Nov-2026 11:53:24",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "KSB": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "25-Nov-2026 17:28:10",
+          "headline": "Awarding of order(s)/contract(s)"
+        }
+      ]
+    },
+    "BIRLACORPN": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "23-Nov-2026 19:25:50",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "BBOX": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "23-Nov-2026 16:56:29",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "BELRISE": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "21-Nov-2026 15:59:11",
+          "headline": "Action(s) taken or orders passed"
+        },
+        {
+          "date": "21-Nov-2026 15:47:12",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "CANFINHOME": {
+      "tags": [
+        "Filing: USFDA/Regulatory Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "20-Nov-2026 15:05:14",
+          "headline": "Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals"
+        }
+      ]
+    },
+    "SCHNEIDER": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 35,
+      "headlines": [
+        {
+          "date": "20-Nov-2026 14:59:35",
+          "headline": "Action(s) initiated or orders passed"
+        },
+        {
+          "date": "19-Nov-2026 17:36:14",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "EQUITASBNK": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "20-Nov-2026 13:05:52",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "ATUL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "19-Nov-2026 16:43:08",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "NEOGEN": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "19-Nov-2026 13:36:15",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "SPLPETRO": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "18-Nov-2026 19:13:23",
+          "headline": "Action(s) initiated or orders passed"
+        }
+      ]
+    },
+    "ABDL": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "18-Nov-2026 18:50:26",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "TITAGARH": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "18-Nov-2026 16:28:12",
+          "headline": "Bagging/Receiving of orders/contracts"
+        }
+      ]
+    },
+    "JSLL": {
+      "tags": [
+        "Filing: Capex/Plant Live"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "18-Nov-2026 15:42:53",
+          "headline": "Commencement of commercial production/operations"
+        }
+      ]
+    },
+    "BHARTIHEXA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "18-Nov-2026 12:11:33",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "GENUSPOWER": {
+      "tags": [
+        "Filing: Demerger/Restructuring"
+      ],
+      "bonus": 15,
+      "headlines": [
+        {
+          "date": "18-Nov-2026 11:08:15",
+          "headline": "Post Buyback Public Announcement"
+        }
+      ]
+    },
+    "GODREJPROP": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "17-Nov-2026 20:29:58",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "HEROMOTOCO": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "17-Nov-2026 17:12:59",
+          "headline": "Action(s) taken or orders passed"
+        }
+      ]
+    },
+    "CIPLA": {
+      "tags": [
+        "Filing: Order/Contract Win"
+      ],
+      "bonus": 20,
+      "headlines": [
+        {
+          "date": "16-Nov-2026 23:55:04",
           "headline": "Action(s) initiated or orders passed"
         }
       ]

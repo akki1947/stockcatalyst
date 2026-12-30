@@ -97,3 +97,9 @@ n## [v1.3.1] - 2026-12-29n- Replaced v1.2.0 scatter and top-10 bar visuals with 
 n## [v3.0.0] - 2026-12-30n- Rebuilt UI in plain, everyday Indian stock market English (removed all 'PowerBI' and Wall Street jargon).\n- Replaced confusing scatter/donut charts with 4 clear cards: Sector Heatmap Grid, What Is Moving Stocks Today bars, Top 10 Early Breakout Stocks list, and Sector Uptrend Strength bars.\n
 ## [v3.0.1] - 2026-12-30
 - Filtered out 'Unclassified' placeholder tiles from Sector Heatmap and Sector Uptrend Strength cards, ranked sectors by strong breakout count + 1M alpha, and added clean empty-state messaging.
+
+## [v3.1.0] - 2026-12-30
+- Added free GitHub Actions weekday post-market cron workflow (.github/workflows/daily_scan.yml) at 11:15 UTC (4:45 PM IST / 3:15 PM GST) with actions/cache@v4 disk caching, workflow_dispatch manual trigger, and automated Vercel data updates.
+
+## [v3.1.1] - 2026-12-30
+- Added GitHub Actions cold-start timeout protection: capped per-run .info metadata fetches at 60 symbols with incremental 20-symbol saves and raised job timeout to 35 minutes.

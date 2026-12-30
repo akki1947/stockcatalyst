@@ -116,7 +116,7 @@ def fetch_chunked_ohlcv(tickers, period="1y", chunk_size=25, force_refresh=False
         print(f"[SAVED] Persisted {len(cached_data)} symbols (+{fetched_now} new) to {cache_path}")
 
     return cached_data
-def fetch_persistent_metadata(tickers, max_age_days=7):
+def fetch_persistent_metadata(tickers, max_age_days=7, max_new_per_run=60):
     meta = {}
     if os.path.exists(META_CACHE):
         try:
@@ -126,12 +126,14 @@ def fetch_persistent_metadata(tickers, max_age_days=7):
             meta = {}
 
     now_ts = time.time()
-    updated = False
+    fetched_count = 0
 
     for sym in tickers:
         entry = meta.get(sym, {})
         if (now_ts - entry.get("_updated_ts", 0)) < (max_age_days * 86400) and "sector" in entry:
             continue
+        if fetched_count >= max_new_per_run:
+            break
 
         try:
             info = yf.Ticker(sym).info or {}
@@ -146,16 +148,21 @@ def fetch_persistent_metadata(tickers, max_age_days=7):
                 "earningsGrowth": info.get("earningsGrowth", 0),
                 "_updated_ts": now_ts,
             }
-            updated = True
-            time.sleep(random.uniform(0.5, 1.0))
+            fetched_count += 1
+            if fetched_count % 20 == 0:
+                tmp = META_CACHE + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(meta, f, indent=2)
+                os.replace(tmp, META_CACHE)
+            time.sleep(random.uniform(0.35, 0.7))
         except Exception:
             if sym not in meta:
                 meta[sym] = {"name": sym, "sector": "Unclassified", "_updated_ts": 0}
 
-    if updated:
-        tmp_path = META_CACHE + ".tmp"
-        with open(tmp_path, "w", encoding="utf-8") as f:
+    if fetched_count > 0:
+        tmp = META_CACHE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(meta, f, indent=2)
-        os.replace(tmp_path, META_CACHE)
+        os.replace(tmp, META_CACHE)
 
     return meta
