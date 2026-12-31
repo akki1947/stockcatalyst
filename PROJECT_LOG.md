@@ -144,3 +144,6 @@ n## [v4.4.0] - 2026-12-30n- Applied high-contrast Black & White monochrome edito
 
 ## [v4.10.2] - 2026-12-31
 - Removed [skip ci] from .github/workflows/daily_scan.yml so daily automated data commits automatically trigger Vercel production deployments.
+
+## [v4.11.0] - 2026-12-31
+- Added 'TradingView Chart' link button inside StockDetailDrawer header next to Close, opening NSE:SYMBOL on TradingView in a new tab.

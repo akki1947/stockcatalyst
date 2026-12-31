@@ -551,10 +551,19 @@ e("span", { className: "px-2.5 py-0.5 text-xs font-semibold rounded-full border 
 ),
 e("p", { className: "text-sm text-slate-400 mt-1" }, row.name + " | " + row.sector)
 ),
-e("button", {
-onClick: props.onClose,
-className: "px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
-}, "Close")
+e("div", { className: "flex items-center gap-2 shrink-0" },
+  e("a", {
+    href: "https://www." + "tradingview.com/chart/?symbol=NSE%3A" + encodeURIComponent(row.symbol),
+    target: "_blank",
+    rel: "noopener noreferrer",
+    title: "Open " + row.symbol + " on TradingView",
+    className: "px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 transition-colors"
+  }, "TradingView Chart"),
+  e("button", {
+    onClick: props.onClose,
+    className: "px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
+  }, "Close")
+)
 ),
 e(
 "div",
