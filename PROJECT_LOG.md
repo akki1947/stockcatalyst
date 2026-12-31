@@ -162,3 +162,7 @@ n## [v4.4.0] - 2026-12-30n- Applied high-contrast Black & White monochrome edito
 
 ## [v4.14.1] - 2027-01-01
 - Fixed trailing NaN daily bar handling in scripts/fetcher.py by backfilling Close from meta.regularMarketPrice and added incremental 1mo EOD sync so all 1,250 NSE tickers stay current through the latest market close.
+
+## [v4.14.2] - 2027-01-01
+- Added second intraday midday cron schedule in .github/workflows/daily_scan.yml at 07:00 UTC (12:30 PM IST / 11:00 AM GST) alongside the 11:15 UTC (4:45 PM IST) EOD scan.
+- Updated scripts/fetcher.py same-day cache refresh guard (>2h TTL) so the EOD scan always overwrites midday intraday prices with final 3:30 PM settlement bars.

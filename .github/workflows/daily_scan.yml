@@ -2,7 +2,9 @@ name: Daily NSE Early-Catalyst Scan
 
 on:
   schedule:
-    # Runs Monday-Friday at 11:15 UTC (4:45 PM IST / 3:15 PM GST, after NSE market close)
+    # Intraday midday scan: Monday-Friday at 07:00 UTC (12:30 PM IST / 11:00 AM GST)
+    - cron: "0 7 * * 1-5"
+    # Post-market EOD scan: Monday-Friday at 11:15 UTC (4:45 PM IST / 3:15 PM GST)
     - cron: "15 11 * * 1-5"
   workflow_dispatch:
 

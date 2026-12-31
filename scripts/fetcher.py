@@ -137,6 +137,9 @@ def fetch_chunked_ohlcv(tickers, period="1y", chunk_size=25, force_refresh=False
     else:
         target_date = pd.Timestamp.now("Asia/Kolkata").strftime("%Y-%m-%d")
 
+    cache_age_sec = (time.time() - os.path.getmtime(cache_path)) if os.path.exists(cache_path) else 999999
+    refresh_today = cache_age_sec > 7200
+
     to_fetch = []
     for t in tickers:
         if t == "^NSEI":
@@ -146,7 +149,7 @@ def fetch_chunked_ohlcv(tickers, period="1y", chunk_size=25, force_refresh=False
             to_fetch.append((t, period))
         else:
             last_bar = existing.index[-1].strftime("%Y-%m-%d")
-            if last_bar < target_date:
+            if last_bar < target_date or (last_bar == target_date and refresh_today):
                 to_fetch.append((t, "1mo"))
 
     if not to_fetch:
