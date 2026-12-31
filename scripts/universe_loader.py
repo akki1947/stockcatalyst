@@ -41,7 +41,7 @@ def _is_cache_fresh(path, max_age_days=7):
         return False
     return (time.time() - os.path.getmtime(path)) < (max_age_days * 86400)
 
-def load_expanded_nse_universe(max_symbols=350, force_refresh=False):
+def load_expanded_nse_universe(max_symbols=1250, force_refresh=False):
     """
     Fetches official NSE Nifty 500 + Nifty Smallcap 250 constituent CSVs at zero cost,
     deduplicates symbols, caches on disk for 7 days, and returns ['^NSEI', ...].
@@ -66,6 +66,7 @@ def load_expanded_nse_universe(max_symbols=350, force_refresh=False):
         f"{archive_host}/content/indices/ind_nifty500list.csv",
         f"{archive_host}/content/indices/ind_niftysmallcap250list.csv",
         f"{archive_host}/content/indices/ind_niftymicrocap250_list.csv",
+        f"{archive_host}/content/equities/EQUITY_L.csv",
     ]
 
     headers = {
@@ -79,15 +80,19 @@ def load_expanded_nse_universe(max_symbols=350, force_refresh=False):
     for url in csv_urls:
         try:
             resp = requests.get(url, headers=headers, timeout=15)
-            if resp.status_code == 200 and "Symbol" in resp.text:
+            if resp.status_code == 200 and "symbol" in resp.text.lower():
                 df = pd.read_csv(io.StringIO(resp.text))
-                for raw_sym in df["Symbol"].dropna().astype(str):
-                    clean = raw_sym.strip().upper()
-                    if clean and clean.isalnum() and not clean.startswith("DUMMY"):
-                        ns_sym = f"{clean}.NS"
-                        if ns_sym not in seen:
-                            seen.add(ns_sym)
-                            collected.append(ns_sym)
+                sym_col = "Symbol" if "Symbol" in df.columns else ("SYMBOL" if "SYMBOL" in df.columns else None)
+                if sym_col:
+                    if "SERIES" in df.columns:
+                        df = df[df["SERIES"].astype(str).str.strip().str.upper() == "EQ"]
+                    for raw_sym in df[sym_col].dropna().astype(str):
+                        clean = raw_sym.strip().upper()
+                        if clean and clean.isalnum() and not clean.startswith("DUMMY"):
+                            ns_sym = f"{clean}.NS"
+                            if ns_sym not in seen:
+                                seen.add(ns_sym)
+                                collected.append(ns_sym)
             time.sleep(random.uniform(0.6, 1.2))
         except Exception as exc:
             print(f"[WARN] NSE index CSV fetch skipped ({exc})")

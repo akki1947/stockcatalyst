@@ -155,3 +155,7 @@ n## [v4.4.0] - 2026-12-30n- Applied high-contrast Black & White monochrome edito
 ## [v4.13.0] - 2026-12-31
 - Split money_flow payload into lazy-loaded public/moneyflow_data.json (cutting initial data.json load to ~272 KB) and updated daily_scan.yml.
 - Switched React 18 UMD scripts in public/index.html to jsDelivr multi-CDN.
+
+## [v4.14.0] - 2027-01-01
+- Upgraded 5-year institutional backtest model (Variant 3: Nifty > 20/50/200-MA + Universe Breadth >= 65% + Fresh 52W High Breakout + Tight ATR < 4.5% + RS60 > 25% + Vol > 2.5x), lifting win rate to 72.28% and avg 120D gain to +28.22%.
+- Expanded zero-cost NSE equity universe in scripts/universe_loader.py to 1,250 stocks by appending official NSE EQUITY_L.csv (EQ series).

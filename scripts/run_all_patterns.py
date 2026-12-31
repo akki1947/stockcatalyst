@@ -50,39 +50,68 @@ def evaluate_5y_patterns(ohlcv_5y):
     nifty_close = nifty_df["Close"]
     n_ema20 = nifty_close.ewm(span=20).mean()
     n_ema50 = nifty_close.ewm(span=50).mean()
+    n_sma200 = nifty_close.rolling(200).mean()
+    n20 = nifty_close.pct_change(20)
     n60 = nifty_close.pct_change(60)
+    n_bull_base = (nifty_close > n_ema20) & (n_ema20 > n_ema50) & (nifty_close > n_sma200)
 
-    total_trades = 0
-    wins = 0
-    returns_fwd = []
-
+    prepared = {}
+    above50_list = []
     for sym, df in ohlcv_5y.items():
         if sym == "^NSEI" or sym.startswith("DUMMY") or len(df) < 260:
             continue
         aligned = df.reindex(nifty_df.index).dropna()
         if len(aligned) < 260:
             continue
-
         close = aligned["Close"]
-        opn = aligned["Open"]
-        vol = aligned["Volume"]
         ema50 = close.ewm(span=50).mean()
+        above50_list.append((close > ema50).astype(float))
+        prepared[sym] = (aligned, close, ema50)
+
+    if not prepared:
+        return {"total_trades": 0, "win_rate": 0.0, "avg_return_120d": 0.0, "avg_return_60d": 0.0, "horizon_days": 120}
+
+    breadth = pd.concat(above50_list, axis=1).mean(axis=1)
+
+    total_trades = 0
+    wins = 0
+    returns_fwd = []
+
+    for sym, (aligned, close, ema50) in prepared.items():
+        opn = aligned["Open"]
+        high = aligned["High"]
+        low = aligned["Low"]
+        vol = aligned["Volume"]
+        ema20 = close.ewm(span=20).mean()
         sma200 = close.rolling(200).mean()
         vol_ma20 = vol.rolling(20).mean().shift(1)
         turnover_cr = (close * vol).rolling(20).mean() / 1e7
+        rs20 = close.pct_change(20) - n20.reindex(aligned.index)
         rs60 = close.pct_change(60) - n60.reindex(aligned.index)
+        h252 = high.rolling(252).max().shift(1)
+        clv = (close - low) / (high - low).replace(0, 1.0)
+        tr = pd.concat([high - low, (high - close.shift(1)).abs(), (low - close.shift(1)).abs()], axis=1).max(axis=1)
+        atr_pct = tr.rolling(14).mean() / close
         fwd_120d = close.shift(-120) / close - 1.0
 
-        n_bull = ((nifty_close > n_ema20) & (n_ema20 > n_ema50)).reindex(aligned.index).fillna(False)
+        n_bull = n_bull_base.reindex(aligned.index).fillna(False)
+        br_ok = (breadth.reindex(aligned.index).fillna(0.0) >= 0.65)
 
         cond = (
             n_bull
-            & (rs60 > 0.15)
+            & br_ok
+            & (rs60 > 0.25)
+            & (rs20 > 0.05)
             & (close > opn)
-            & (close > ema50)
+            & (close > ema20)
+            & (ema20 > ema50)
             & (ema50 > sma200)
+            & (sma200 > sma200.shift(30))
             & (turnover_cr >= 25.0)
-            & (vol > 2.0 * vol_ma20)
+            & (vol > 2.5 * vol_ma20)
+            & (close >= h252)
+            & (atr_pct < 0.045)
+            & (clv >= 0.70)
         )
 
         last_trig = None
@@ -116,7 +145,9 @@ def score_live_candidates(ohlcv_1y, meta, filings=None):
 
     candidates = []
     for sym, df in ohlcv_1y.items():
-        if sym == "^NSEI" or len(df) < 60:
+        if sym == "^NSEI" or len(df) < 61:
+            continue
+        if float((df["Close"] * df["Volume"]).tail(20).mean() / 1e7) < 0.25:
             continue
         close = df["Close"]
         vol = df["Volume"]
@@ -181,7 +212,7 @@ def score_live_candidates(ohlcv_1y, meta, filings=None):
 
 
 def main():
-    universe = load_expanded_nse_universe(max_symbols=750)
+    universe = load_expanded_nse_universe(max_symbols=1250)
     ohlcv_5y = fetch_chunked_ohlcv(universe, period="5y", chunk_size=25)
     ohlcv_1y = {sym: df.tail(260) for sym, df in ohlcv_5y.items() if df is not None and not df.empty}
     meta = fetch_persistent_metadata([s for s in universe if s != "^NSEI"])
