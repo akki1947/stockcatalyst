@@ -4,6 +4,7 @@ import pandas as pd
 from fetcher import fetch_chunked_ohlcv, fetch_persistent_metadata
 from catalyst_parser import fetch_nse_corporate_catalysts
 from universe_loader import load_expanded_nse_universe
+from money_flow import compute_money_flow_payload
 
 STUDIES_DIR = os.path.join("data", "studies")
 VERIFIED_STUDY_FILE = os.path.join(STUDIES_DIR, "verified_5y_studies.json")
@@ -201,6 +202,7 @@ def main():
     output = {
         "generated_at_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),
         "backtest_5y_study": study_to_save,
+        "money_flow": compute_money_flow_payload(ohlcv_5y, meta),
         "candidates": candidates,
     }
 

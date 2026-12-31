@@ -17,7 +17,7 @@ const HELP_TEXT = {
   score: "Setup Score (0 to 100): combines price strength, buying volume, profit margin, and fresh NSE announcements. 75+ = Strong Early Breakout."
 };
 
-function InfoTip(props) {
+function InfoTip(props) { return null;
   const [open, setOpen] = React.useState(false);
   const posClass = props.pos === "left"
     ? "top-full mt-2 right-0"
@@ -54,6 +54,107 @@ function InfoTip(props) {
 function formatInr(val) {
   if (val === null || val === undefined || isNaN(val)) return "--";
   return "Rs " + Number(val).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function formatIstTimestamp(utcStr) {
+  if (!utcStr) return "NSE Sync Pending";
+  const iso = String(utcStr).replace(" UTC", "Z").replace(" ", "T");
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(utcStr);
+
+  const istParts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(d);
+
+  const map = {};
+  istParts.forEach(function (p) { map[p.type] = p.value; });
+  const hh = Number(map.hour || 0);
+  const mm = Number(map.minute || 0);
+  const mins = hh * 60 + mm;
+  const isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].indexOf(map.weekday) >= 0;
+  const isNseOpen = isWeekday && mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
+
+  const formatted = d.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true
+  }).toUpperCase() + " IST";
+
+  const sessionTag = isNseOpen ? "NSE LIVE" : "NSE EOD (3:30 PM IST)";
+  return sessionTag + " | Synced: " + formatted;
+}
+function ScreenerGuideBanner() {
+  const [open, setOpen] = React.useState(false);
+  const steps = [
+    {
+      step: "1. CHECK MONEY FLOW FIRST",
+      title: "Spot Institutional Sector & Theme Inflows",
+      body: "Open the Money Flow tab and toggle between Themes, Sectors, and 1D / 1W / 1M timeframes. Focus on top rows with wide green inflow bars and positive % price change."
+    },
+    {
+      step: "2. FILTER HIGH-CONVICTION SETUPS",
+      title: "Use Score 75+ & Leading Sector Filters",
+      body: "In All Stocks Table, filter by Strong Early Breakouts (75+) or select the top-performing sector. Prioritize stocks with 1W Vol (5D/20D) >= 1.3x and positive 1M vs Nifty alpha."
+    },
+    {
+      step: "3. VERIFY LIVE NSE CATALYSTS",
+      title: "Look for Filing: Badges & High Margins",
+      body: "Search 'Filing:' in the search bar or click any stock row to read recent NSE/BSE order wins, USFDA approvals, capacity expansions, and operating profit margins (15%+)."
+    },
+    {
+      step: "4. EXPORT & MANAGE RISK",
+      title: "Download TradingView CSV & Avoid Chasing",
+      body: "Click Download CSV or Download Top Breakouts for TradingView import. Avoid chasing extended vertical spikes (>18% 1W move); enter near 20-day support with a strict stop-loss."
+    }
+  ];
+
+  return e(
+    "div",
+    { className: "bg-slate-900 border border-slate-800 rounded-xl p-4 mb-4" },
+    e(
+      "div",
+      { className: "flex flex-wrap items-center justify-between gap-3" },
+      e("div", { className: "flex items-center gap-2.5" },
+        e("span", { className: "px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-sky-500/20 text-sky-300 border border-sky-500/40" }, "SCREENER DIRECTIVES"),
+        e("span", { className: "text-xs sm:text-sm font-bold text-white" }, "How to Use This Screener: 4-Step Institutional Workflow")
+      ),
+      e(
+        "button",
+        {
+          type: "button",
+          onClick: function () { setOpen(!open); },
+          className: "px-3 py-1 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
+        },
+        open ? "Hide Instructions" : "How to Use"
+      )
+    ),
+    open
+      ? e(
+          "div",
+          { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mt-3.5 pt-3.5 border-t border-slate-800" },
+          steps.map(function (st) {
+            return e(
+              "div",
+              { key: st.step, className: "bg-slate-950/80 border border-slate-800 rounded-lg p-3" },
+              e("span", { className: "inline-block text-[10px] font-mono font-bold text-emerald-300 mb-1" }, st.step),
+              e("div", { className: "text-xs font-bold text-white mb-1" }, st.title),
+              e("p", { className: "text-[11px] text-slate-300 leading-relaxed" }, st.body)
+            );
+          })
+        )
+      : null
+  );
 }
 
 function exportWatchlistCsv(rows, prefix) {
@@ -551,8 +652,8 @@ return e("div", { className: "min-h-screen flex items-center justify-center p-6 
 if (!payload) {
 return e("div", { className: "min-h-screen flex items-center justify-center p-6 text-slate-400 text-sm" }, "Loading NSE market scanner...");
 }
-const study = payload.study_metrics || {};
-const allCandidates = payload.candidates || new Array();
+const study = payload.backtest_5y_study || payload.study || {};
+const allCandidates = payload.candidates || new Array(); const candidateMap = {}; allCandidates.forEach(function (c) { candidateMap[c.symbol] = c; });
 const sectorCounts = {};
 const sectorRs = {};
 const sectorStrong = {};
@@ -699,6 +800,7 @@ onSelectSector: function (s) { setSelectedSector(s); }
 const screenerTab = e(
 "div",
 { className: "mt-6" },
+e(ScreenerGuideBanner),
 e(
 "div",
 { className: "bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between" },
@@ -764,14 +866,14 @@ e(
 e(
 "tr",
 null,
-e("th", { className: "py-3 px-4 cursor-pointer hover:text-white", onClick: function () { toggleSort("symbol"); } }, "Stock / Company" + sortMark("symbol")),
+e("th", { className: "py-3 px-4 cursor-pointer whitespace-nowrap hover:text-white", onClick: function () { toggleSort("symbol"); } }, "Stock / Company" + sortMark("symbol")),
 e("th", { className: "py-3 px-3 cursor-pointer hover:text-white", onClick: function () { toggleSort("sector"); } }, "Sector" + sortMark("sector")),
-e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("price"); } }, "Price" + sortMark("price"), e(InfoTip, { text: HELP_TEXT.cmp })),
-e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("rs_alpha_pct"); } }, "1M vs Nifty" + sortMark("rs_alpha_pct"), e(InfoTip, { text: HELP_TEXT.vsNifty })),
-e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("ret_60d_pct"); } }, "3M Gain" + sortMark("ret_60d_pct"), e(InfoTip, { text: HELP_TEXT.gain3m })),
-e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("vol_ratio"); } }, "Volume" + sortMark("vol_ratio"), e(InfoTip, { text: HELP_TEXT.volume })),
-e("th", { className: "py-3 px-3 text-right cursor-pointer hover:text-white", onClick: function () { toggleSort("opm_pct"); } }, "Margin %" + sortMark("opm_pct"), e(InfoTip, { text: HELP_TEXT.margin })),
-e("th", { className: "py-3 px-3 text-center cursor-pointer hover:text-white", onClick: function () { toggleSort("catalyst_score"); } }, "Score" + sortMark("catalyst_score"), e(InfoTip, { text: HELP_TEXT.score })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer whitespace-nowrap hover:text-white", onClick: function () { toggleSort("price"); }, title: "Latest NSE closing price in INR" }, "Price" + sortMark("price"), e(InfoTip, { text: HELP_TEXT.cmp })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer whitespace-nowrap hover:text-white", onClick: function () { toggleSort("rs_alpha_pct"); }, title: "20-day return minus Nifty 50 return" }, "1M vs Nifty" + sortMark("rs_alpha_pct"), e(InfoTip, { text: HELP_TEXT.vsNifty })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer whitespace-nowrap hover:text-white", onClick: function () { toggleSort("ret_60d_pct"); }, title: "60-trading-day price return" }, "3M Gain" + sortMark("ret_60d_pct"), e(InfoTip, { text: HELP_TEXT.gain3m })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer whitespace-nowrap hover:text-white", onClick: function () { toggleSort("vol_ratio"); }, title: "1W Volume Surge: 5-Day Avg Volume divided by 20-Day Avg Volume" }, "1W Vol (5D/20D)" + sortMark("vol_ratio"), e(InfoTip, { text: HELP_TEXT.volume })),
+e("th", { className: "py-3 px-3 text-right cursor-pointer whitespace-nowrap hover:text-white", onClick: function () { toggleSort("opm_pct"); }, title: "Operating Profit Margin %" }, "Margin %" + sortMark("opm_pct"), e(InfoTip, { text: HELP_TEXT.margin })),
+e("th", { className: "py-3 px-3 text-center cursor-pointer whitespace-nowrap hover:text-white", onClick: function () { toggleSort("catalyst_score"); }, title: "Composite Catalyst & Breakout Score (0-100)" }, "Score" + sortMark("catalyst_score"), e(InfoTip, { text: HELP_TEXT.score })),
 e("th", { className: "py-3 px-4" }, "Why It Is Moving")
 )
 ),
@@ -848,7 +950,8 @@ e("button", {
 onClick: function () { setActiveTab("SCREENER"); },
 className: "px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors " +
 (activeTab === "SCREENER" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white")
-}, "All Stocks Table (" + allCandidates.length + ")")
+}, "All Stocks Table (" + allCandidates.length + ")"),
+            e("button", { onClick: function () { setActiveTab("FLOW"); }, className: "px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors " + (activeTab === "FLOW" ? "bg-amber-400 text-slate-950" : "text-slate-300 hover:text-white") }, "Money Flow")
 )
 )
 ),
@@ -864,7 +967,7 @@ e("p", { className: "text-xs sm:text-sm text-slate-400 mt-1" },
 "Scans " + allCandidates.length + " liquid NSE stocks daily for sector strength, unusual buying volume, profit margin growth, and new NSE company filings."
 )
 ),
-e("div", { className: "text-xs font-mono text-slate-400" }, "Updated: " + (payload.generated_at || "Latest"))
+e("div", { className: "text-xs font-mono text-slate-400" }, "Updated: " + formatIstTimestamp(payload.generated_at_utc || payload.generated_at))
 ),
 e(
 "section",
@@ -883,7 +986,7 @@ e("div", { className: "text-xs text-slate-400 mt-1" }, card.sub)
 );
 })
 ),
-activeTab === "OVERVIEW" ? overviewTab : screenerTab
+activeTab === "OVERVIEW" ? overviewTab : activeTab === "FLOW" && window.SankeyMoneyFlowStudio ? e("div", { className: "mt-6" }, e(window.SankeyMoneyFlowStudio, { moneyFlow: payload.money_flow, candidateMap: candidateMap, onSelectSymbol: function (sym) { if (candidateMap[sym]) setActiveStock(candidateMap[sym]); } })) : screenerTab
 ),
 e(StockDetailDrawer, { stock: activeStock, onClose: function () { setActiveStock(null); } })
 );

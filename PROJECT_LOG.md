@@ -103,3 +103,41 @@ n## [v3.0.0] - 2026-12-30n- Rebuilt UI in plain, everyday Indian stock market En
 
 ## [v3.1.1] - 2026-12-30
 - Added GitHub Actions cold-start timeout protection: capped per-run .info metadata fetches at 60 symbols with incremental 20-symbol saves and raised job timeout to 35 minutes.
+n## [v4.0.0] - 2026-12-30n- Built Sankey Money Flow Studio (scripts/money_flow.py + public/app.js) with 1D/1W/1M/3M signed rupee turnover inflow/outflow ribbons, animated flow particles, Sectors/Industries/Themes switchers, Stocks In vs Stocks Out panels, and Devil's Advocate extended-rally risk alerts.
+n## [v4.0.1] - 2026-12-30n- Fixed duplicate tickers across Stocks In vs Stocks Out via mutual-exclusion net flow sorting (netCr > 0 vs netCr < 0), added explicit +/- signs, ranked themes/sectors by strongest net inflow first, and aligned SVG Bezier stream endpoints.
+
+## [v4.1.0] - 2026-12-30
+- Combined Top KPI Strip, 4-Step Decision-Making Playbook Banner, Interactive Sankey Money Flow Studio, and Early Breakout & Catalyst Summary Grid onto a single unified view.
+n## [v4.1.0] - 2026-12-30n- Combined Top KPI Strip, 4-Step Decision-Making Playbook Banner, Interactive Sankey Money Flow Studio, and Early Breakout & Catalyst Summary Grid onto a single unified view.
+
+## [v4.1.0] - 2026-12-30
+- Combined Top KPI Strip, 4-Step Decision-Making Playbook Banner, Interactive Sankey Money Flow Studio, and Early Breakout & Catalyst Summary Grid onto a single unified view.
+
+## [v4.2.0] - 2026-12-30
+- Renamed Drill-Down Table to 'Stock Screener & Stages', labeled volume explicitly as '1W Vol (5D/20D)', added 4 distinct market stages (Stage 2 Breakout, Stage 1B Accumulation, Stage 2E Extended, Stage 3/4 Lagging), enforced high-to-low money flow ordering, and verified live data freshness.
+
+## [v4.2.1] - 2026-12-30
+- Fixed table header and stage badge wrapping in Stock Screener & Stages by enforcing single-line whitespace-nowrap alignment across all columns.
+
+## [v4.3.0] - 2026-12-30
+- Added TradingView-style Camera Snapshot button ('Copy Image' to clipboard + 'PNG' download) in the Money Flow Studio header using html-to-image.
+n## [v4.3.1] - 2026-12-30n- Replaced external html-to-image CDN with a zero-dependency 2x Retina HTML5 Canvas snapshot renderer and aligned the Copy Image & PNG buttons cleanly outside the Out Rs pill.
+
+## [v4.3.2] - 2026-12-30
+- Fixed Copy Image and PNG button placement outside the Out Rs pill and aligned exact rounded sum totals across both the live UI and 2x Canvas PNG snapshot.
+
+## [v4.3.3] - 2026-12-30
+- Moved the TradingView-style Camera Snapshot icon + PNG download button onto the far right of the subheader bar beside 'Selected: [Theme]', restoring clean symmetry to the Net/In/Out header pills.
+
+## [v4.3.3] - 2026-12-30
+- Moved the TradingView-style Camera Snapshot icon + PNG download button onto the far right of the subheader bar beside 'Selected: [Theme]', restoring clean symmetry to the Net/In/Out header pills.
+
+## [v4.3.4] - 2026-12-30
+- Removed redundant 'PNG' text button so only the clean TradingView-style Camera Icon sits on the far right of the subheader bar.
+n## [v4.4.0] - 2026-12-30n- Applied high-contrast Black & White monochrome editorial theme to the 'Stock Screener & Stages (746)' page with monochrome stage badges and single-line column headers.
+
+## [v4.4.0] - 2026-12-30
+- Applied high-contrast Black & White monochrome editorial theme to the 'Stock Screener & Stages (746)' page with monochrome stage badges and single-line column headers.
+
+## [v4.10.0] - 2026-12-31
+- Converted header scan timestamp from UTC to Indian Standard Time (IST) and added collapsible 'How to Use This Screener' directives banner & documentation.
