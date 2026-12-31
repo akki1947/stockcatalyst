@@ -660,6 +660,16 @@ const [minScore, setMinScore] = React.useState(0);
 const [sortField, setSortField] = React.useState("catalyst_score");
 const [sortAsc, setSortAsc] = React.useState(false);
 const [activeStock, setActiveStock] = React.useState(null);
+const [flowData, setFlowData] = React.useState(null);
+const [flowError, setFlowError] = React.useState(null);
+React.useEffect(function () {
+  if (activeTab !== "FLOW" || flowData) return;
+  if (payload && payload.money_flow) { setFlowData(payload.money_flow); return; }
+  fetch("./moneyflow_data.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+    .then(function (res) { if (!res.ok) throw new Error("Could not load moneyflow_data.json"); return res.json(); })
+    .then(function (json) { setFlowData(json); })
+    .catch(function (err) { setFlowError(err.message); });
+}, [activeTab, flowData, payload]);
 React.useEffect(function () {
 fetch("./data.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
 .then(function (res) {
@@ -1009,7 +1019,7 @@ e("div", { className: "text-xs text-slate-400 mt-1" }, card.sub)
 );
 })
 ),
-activeTab === "OVERVIEW" ? overviewTab : activeTab === "FLOW" && window.SankeyMoneyFlowStudio ? e("div", { className: "mt-6" }, e(window.SankeyMoneyFlowStudio, { moneyFlow: payload.money_flow, candidateMap: candidateMap, onSelectSymbol: function (sym) { if (candidateMap[sym]) setActiveStock(candidateMap[sym]); } })) : screenerTab
+activeTab === "OVERVIEW" ? overviewTab : activeTab === "FLOW" && window.SankeyMoneyFlowStudio ? e("div", { className: "mt-6" }, flowError ? e("div", { className: "p-6 text-rose-400" }, "Error: " + flowError) : !flowData ? e("div", { className: "p-8 text-center text-slate-400 text-sm" }, "Loading institutional money flow...") : e(window.SankeyMoneyFlowStudio, { moneyFlow: flowData, candidateMap: candidateMap, onSelectSymbol: function (sym) { if (candidateMap[sym]) setActiveStock(candidateMap[sym]); } })) : screenerTab
 ),
 e(StockDetailDrawer, { stock: activeStock, onClose: function () { setActiveStock(null); } })
 );

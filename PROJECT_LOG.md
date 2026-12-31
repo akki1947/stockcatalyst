@@ -151,3 +151,7 @@ n## [v4.4.0] - 2026-12-30n- Applied high-contrast Black & White monochrome edito
 ## [v4.12.0] - 2026-12-31
 - Fixed drawer backdrop blur class (backdrop-blur-sm), added Escape key + body scroll lock on StockDetailDrawer, and added cache-busted no-store fetch for data.json.
 - Added avg_return_120d field alongside avg_return_60d backward-compatible alias, added per-stock as_of_date, and compacted public/data.json (reducing payload by ~44%).
+
+## [v4.13.0] - 2026-12-31
+- Split money_flow payload into lazy-loaded public/moneyflow_data.json (cutting initial data.json load to ~272 KB) and updated daily_scan.yml.
+- Switched React 18 UMD scripts in public/index.html to jsDelivr multi-CDN.

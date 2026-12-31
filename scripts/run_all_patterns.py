@@ -204,12 +204,14 @@ def main():
     output = {
         "generated_at_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),
         "backtest_5y_study": study_to_save,
-        "money_flow": compute_money_flow_payload(ohlcv_5y, meta),
+        "money_flow": None,
         "candidates": candidates,
     }
 
     with open(PUBLIC_DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, separators=(",", ":"))
+    with open(os.path.join("public", "moneyflow_data.json"), "w", encoding="utf-8") as mf_f:
+        json.dump(compute_money_flow_payload(ohlcv_5y, meta), mf_f, separators=(",", ":"))
     print(f"[DONE] Wrote {len(candidates)} scored candidates to {PUBLIC_DATA_FILE}")
 
 
