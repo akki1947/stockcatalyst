@@ -141,3 +141,6 @@ n## [v4.4.0] - 2026-12-30n- Applied high-contrast Black & White monochrome edito
 
 ## [v4.10.0] - 2026-12-31
 - Converted header scan timestamp from UTC to Indian Standard Time (IST) and added collapsible 'How to Use This Screener' directives banner & documentation.
+
+## [v4.10.2] - 2026-12-31
+- Removed [skip ci] from .github/workflows/daily_scan.yml so daily automated data commits automatically trigger Vercel production deployments.

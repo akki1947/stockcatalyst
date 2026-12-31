@@ -49,7 +49,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data.json data/studies/verified_5y_studies.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore(data): automated daily NSE catalyst scan [skip ci]"
+            git commit -m "chore(data): automated daily NSE catalyst scan"
             git push
           else
             echo "No data changes detected."
