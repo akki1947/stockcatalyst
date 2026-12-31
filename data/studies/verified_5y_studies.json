@@ -1,6 +1,7 @@
 {
-  "total_trades": 1790,
-  "win_rate": 64.41,
-  "avg_return_60d": 18.02,
+  "total_trades": 1788,
+  "win_rate": 64.26,
+  "avg_return_120d": 17.98,
+  "avg_return_60d": 17.98,
   "horizon_days": 120
 }
