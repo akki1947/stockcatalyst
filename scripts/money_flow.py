@@ -1,3 +1,4 @@
+import math
 import pandas as pd
 import numpy as np
 
@@ -18,6 +19,13 @@ THEME_MAP = {
     "Telecom & Digital Infra": ["BHARTIARTL", "INDUSTOWER", "TATACOMM", "STLTECH", "HFCL", "TEJASNET", "ITI"],
     "Electric Vehicles": ["OLECTRA", "TATAMOTORS", "M&M", "ATHERENERG", "EXIDEIND", "SONACOMS", "KPITTECH", "TVSMOTOR", "BAJAJ-AUTO"],
 }
+
+def _safe_num(val, default=0.0):
+    try:
+        f = float(val)
+        return f if math.isfinite(f) else default
+    except Exception:
+        return default
 
 def assign_themes(symbol, sector, industry):
     sym = symbol.replace(".NS", "").upper()
@@ -62,7 +70,7 @@ def compute_money_flow_payload(ohlcv_dict, meta_dict):
         c = df["Close"].astype(float)
         h = df["High"].astype(float)
         l = df["Low"].astype(float)
-        v = df["Volume"].astype(float)
+        v = df["Volume"].fillna(0.0).astype(float)
 
         prev_c = c.shift(1)
         hl_span = (h - l).replace(0, np.nan)
@@ -86,11 +94,11 @@ def compute_money_flow_payload(ohlcv_dict, meta_dict):
             vel = float(t_sub.mean() / avg_turn_60) if avg_turn_60 > 0 else 1.0
 
             tf_stats[label] = {
-                "in_cr": round(in_cr, 1),
-                "out_cr": round(out_cr, 1),
-                "net_cr": round(in_cr - out_cr, 1),
-                "ret_pct": round(ret_pct, 2),
-                "vel": round(vel, 2),
+                "in_cr": round(_safe_num(in_cr), 1),
+                "out_cr": round(_safe_num(out_cr), 1),
+                "net_cr": round(_safe_num(in_cr - out_cr), 1),
+                "ret_pct": round(_safe_num(ret_pct), 2),
+                "vel": round(_safe_num(vel, 1.0), 2),
             }
 
         stock_flows.append({
@@ -99,7 +107,7 @@ def compute_money_flow_payload(ohlcv_dict, meta_dict):
             "sector": sector,
             "industry": industry,
             "themes": themes,
-            "price": round(float(c.iloc[-1]), 2),
+            "price": round(_safe_num(c.iloc[-1]), 2),
             "flows": tf_stats,
         })
 

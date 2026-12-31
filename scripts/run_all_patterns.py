@@ -240,9 +240,9 @@ def main():
     }
 
     with open(PUBLIC_DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(output, f, separators=(",", ":"))
+        json.dump(output, f, separators=(",", ":"), allow_nan=False)
     with open(os.path.join("public", "moneyflow_data.json"), "w", encoding="utf-8") as mf_f:
-        json.dump(compute_money_flow_payload(ohlcv_5y, meta), mf_f, separators=(",", ":"))
+        json.dump(compute_money_flow_payload(ohlcv_5y, meta), mf_f, separators=(",", ":"), allow_nan=False)
     print(f"[DONE] Wrote {len(candidates)} scored candidates to {PUBLIC_DATA_FILE}")
 
 
