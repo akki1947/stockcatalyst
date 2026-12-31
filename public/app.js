@@ -526,13 +526,27 @@ style: { width: Math.max(4, item.pct) + "%" }
 }
 function StockDetailDrawer(props) {
 const row = props.stock;
+const onClose = props.onClose;
+React.useEffect(function () {
+  if (!row) return;
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  function handleKeyDown(ev) {
+    if (ev.key === "Escape" && onClose) onClose();
+  }
+  window.addEventListener("keydown", handleKeyDown);
+  return function () {
+    document.body.style.overflow = prevOverflow;
+    window.removeEventListener("keydown", handleKeyDown);
+  };
+}, [row, onClose]);
 if (!row) return null;
 const meta = getScoreBadge(row.catalyst_score);
 const headlines = row.filing_headlines || new Array();
 return e(
 "div",
 {
-className: "fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex justify-end",
+className: "fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex justify-end",
 onClick: props.onClose
 },
 e(
@@ -647,7 +661,7 @@ const [sortField, setSortField] = React.useState("catalyst_score");
 const [sortAsc, setSortAsc] = React.useState(false);
 const [activeStock, setActiveStock] = React.useState(null);
 React.useEffect(function () {
-fetch("./data.json")
+fetch("./data.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
 .then(function (res) {
 if (!res.ok) throw new Error("Could not load data.json");
 return res.json();
@@ -745,7 +759,7 @@ onClick: function () { setFilterText("Filing:"); setActiveTab("SCREENER"); }
 {
 title: "5-Year Backtest Win Rate",
 value: (study.win_rate || 0) + "%",
-sub: (study.total_trades || 0) + " trades | Avg 6M gain: +" + (study.avg_return_60d || 0) + "%",
+sub: (study.total_trades || 0) + " trades | Avg 6M gain: +" + ((study.avg_return_120d != null ? study.avg_return_120d : study.avg_return_60d) || 0) + "%",
 color: "text-emerald-300",
 tip: HELP_TEXT.backtestWin,
 onClick: null

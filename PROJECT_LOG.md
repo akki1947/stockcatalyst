@@ -147,3 +147,7 @@ n## [v4.4.0] - 2026-12-30n- Applied high-contrast Black & White monochrome edito
 
 ## [v4.11.0] - 2026-12-31
 - Added 'TradingView Chart' link button inside StockDetailDrawer header next to Close, opening NSE:SYMBOL on TradingView in a new tab.
+
+## [v4.12.0] - 2026-12-31
+- Fixed drawer backdrop blur class (backdrop-blur-sm), added Escape key + body scroll lock on StockDetailDrawer, and added cache-busted no-store fetch for data.json.
+- Added avg_return_120d field alongside avg_return_60d backward-compatible alias, added per-stock as_of_date, and compacted public/data.json (reducing payload by ~44%).

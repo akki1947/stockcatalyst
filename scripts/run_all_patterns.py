@@ -45,7 +45,7 @@ def evaluate_5y_patterns(ohlcv_5y):
     """
     nifty_df = ohlcv_5y.get("^NSEI")
     if nifty_df is None or nifty_df.empty:
-        return {"total_trades": 0, "win_rate": 0.0, "avg_return_60d": 0.0}
+        return {"total_trades": 0, "win_rate": 0.0, "avg_return_120d": 0.0, "avg_return_60d": 0.0, "horizon_days": 120}
 
     nifty_close = nifty_df["Close"]
     n_ema20 = nifty_close.ewm(span=20).mean()
@@ -103,6 +103,7 @@ def evaluate_5y_patterns(ohlcv_5y):
     return {
         "total_trades": total_trades,
         "win_rate": win_rate,
+        "avg_return_120d": avg_ret,
         "avg_return_60d": avg_ret,
         "horizon_days": 120,
     }
@@ -162,6 +163,7 @@ def score_live_candidates(ohlcv_1y, meta, filings=None):
             "symbol": clean_sym,
             "name": info.get("name", sym),
             "sector": info.get("sector", "Unclassified"),
+            "as_of_date": df.index[-1].strftime("%Y-%m-%d"),
             "price": round(curr_price, 2),
             "ret_20d_pct": round(ret_20d * 100, 2),
             "ret_60d_pct": round(ret_60d * 100, 2),
@@ -207,7 +209,7 @@ def main():
     }
 
     with open(PUBLIC_DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2)
+        json.dump(output, f, separators=(",", ":"))
     print(f"[DONE] Wrote {len(candidates)} scored candidates to {PUBLIC_DATA_FILE}")
 
 
