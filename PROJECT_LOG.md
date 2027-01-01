@@ -169,3 +169,6 @@ n## [v4.4.0] - 2026-12-30n- Applied high-contrast Black & White monochrome edito
 
 ## [v4.14.3] - 2027-01-01
 - Fixed NaN volume velocity serialization in scripts/money_flow.py (_safe_num finite guard + Volume.fillna(0.0)) and enforced allow_nan=False on JSON output in scripts/run_all_patterns.py.
+
+## [v4.14.3] - 2027-01-01
+- Fixed NaN volume velocity serialization in scripts/money_flow.py (_safe_num finite guard + Volume.fillna(0.0)) and enforced allow_nan=False on JSON output in scripts/run_all_patterns.py.
